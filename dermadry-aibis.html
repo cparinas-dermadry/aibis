@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dermadry AIBIS</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #275D89;
+    --navy-dark:  #1a3d5c;
+    --navy-mid:   #3a7ab5;
+    --navy-faint: #e8f1f8;
+    --teal:       #50C4CF;
+    --teal-dark:  #35a0aa;
+    --teal-light: #a0dfe4;
+    --teal-faint: #e2f7f8;
+    --white:      #FFFFFF;
+    --gold:       #d9b800;
+    --text:       #1a2533;
+    --text-muted: #4e5868;
+    --text-faint: #8a93a0;
+    --border:     #dde1e7;
+    --surface:    #f6f8fa;
+    --font:       'Montserrat', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .nav-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--border);
+  }
+  .nav-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.05em;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+  }
+  nav ul li a {
+    display: block;
+    height: 54px;
+    line-height: 54px;
+    padding: 0 0.9rem;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.15s, border-color 0.15s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  nav ul li a:hover { color: var(--navy); border-bottom-color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 5.5rem 2.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 50px solid rgba(80,196,207,0.06);
+    pointer-events: none;
+  }
+  .hero-ring-1 { width: 520px; height: 520px; right: -100px; top: -140px; }
+  .hero-ring-2 { width: 300px; height: 300px; right: 160px; bottom: -130px; border-color: rgba(80,196,207,0.04); }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+    max-width: 640px;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--teal);
+  }
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    margin-bottom: 3rem;
+    line-height: 1.75;
+  }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hero-pill {
+    padding: 5px 14px;
+    border: 1px solid rgba(80,196,207,0.35);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* LAYOUT */
+  section {
+    padding: 5rem 2.5rem;
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 2.5rem;
+  }
+  .sec-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+  }
+  .sec-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+  }
+  .sec-intro {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 580px;
+    margin-bottom: 3rem;
+    line-height: 1.75;
+  }
+  .subsec-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  /* COLOR SWATCHES */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .swatch {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .swatch-face { height: 100px; }
+  .swatch-body { padding: 1rem 1.1rem; }
+  .swatch-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .swatch-hex { font-family: 'Courier New', monospace; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+  .swatch-desc { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+  .swatch-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .viz-palette {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  .viz-swatch { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .viz-face { height: 52px; }
+  .viz-body { padding: 8px 10px; }
+  .viz-order { font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .viz-hex { font-family: 'Courier New', monospace; font-size: 11px; color: var(--text-muted); }
+  .viz-role { font-size: 10px; color: var(--text-faint); margin-top: 2px; }
+
+  /* TYPOGRAPHY */
+  .type-scale { margin-bottom: 2.5rem; }
+  .type-row {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .type-meta { min-width: 170px; flex-shrink: 0; }
+  .type-meta-name { font-size: 12px; font-weight: 700; color: var(--navy); }
+  .type-meta-spec { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+  .type-sample { flex: 1; overflow: hidden; }
+
+  /* LOGO */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .logo-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .logo-box.dark-bg { background: var(--navy); border-color: var(--navy); }
+  .logo-box.mid-bg { background: var(--surface); }
+  .logo-box-cap {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .logo-box.dark-bg .logo-box-cap { color: rgba(255,255,255,0.45); }
+
+  /* CODE BLOCKS */
+  .code-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .code {
+    background: #111820;
+    border-radius: 8px;
+    padding: 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.75;
+    color: #cdd5e0;
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .c-comment { color: #4a5a72; }
+  .c-key { color: var(--teal-light); }
+  .c-val { color: #f9c85a; }
+  .c-str { color: #8de4ae; }
+
+  /* LAYOUT RULES */
+  .rule-list { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
+  .rule {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    align-items: flex-start;
+  }
+  .rule-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  .rule-icon.navy { background: var(--navy-faint); }
+  .rule-icon.teal { background: var(--teal-faint); }
+  .rule-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .rule-body { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .rule-code {
+    margin-top: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--navy);
+    line-height: 1.6;
+    white-space: pre;
+  }
+
+  /* HERO NUMBERS DEMO */
+  .kpi-demo { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 2rem; }
+  .kpi-demo-head {
+    background: var(--navy);
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .kpi-demo-head-text {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .kpi-cell {
+    padding: 1.75rem 1.75rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .kpi-cell:nth-child(3n) { border-right: none; }
+  .kpi-cell:nth-last-child(-n+3) { border-bottom: none; }
+  .kpi-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .kpi-value {
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .kpi-delta { font-size: 12px; font-weight: 600; }
+  .pos { color: #1a7a4a; }
+  .neg { color: #b83232; }
+
+  /* CHART TABS */
+  .chart-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 1.5rem; }
+  .chart-box-label {
+    padding: 0.75rem 1.25rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .tab-row {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.25rem;
+  }
+  .tab-btn {
+    padding: 0.65rem 1rem;
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--teal); }
+  .tab-btn:hover:not(.active) { color: var(--navy); }
+  .chart-placeholder {
+    padding: 1.5rem;
+    background: var(--white);
+  }
+  .chart-mock {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .chart-mock-title { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .chart-mock-sub { font-size: 12px; color: var(--text-muted); }
+
+  /* VOICE */
+  .voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 2.5rem; }
+  .voice-block {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .voice-block-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .voice-tag {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 3px 3px 3px 0;
+    background: var(--surface);
+    color: var(--navy);
+    border: 1px solid var(--border);
+  }
+  .purpose-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
+  }
+  .purpose-tag {
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--navy);
+    color: var(--navy);
+  }
+
+  .dos-donts { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
+  .dd-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid;
+  }
+  .dd-title.do { color: #1a7a4a; border-color: #1a7a4a; }
+  .dd-title.dont { color: #b83232; border-color: #b83232; }
+  .dd-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 0.85rem;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .dd-item .check { color: #1a7a4a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .dd-item .cross { color: #b83232; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* COMPONENTS */
+  .comp { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 1.25rem; }
+  .comp-head {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .comp-name {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .comp-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 100px;
+  }
+  .tag-req { background: var(--teal); color: var(--white); }
+  .tag-cond { background: var(--navy-faint); color: var(--navy); }
+  .tag-ask { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+  .comp-body { padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .comp-rule {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .comp-rule::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .comp-rule strong { color: var(--text); font-weight: 600; }
+  code {
+    font-size: 11px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    color: var(--navy);
+  }
+
+  /* ICONS */
+  .icon-intro {
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .icon-intro strong { color: var(--text); font-weight: 600; }
+  .icon-demo-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .icon-demo-cell {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-demo-name { font-size: 10px; font-weight: 600; color: var(--text-muted); text-align: center; }
+
+  /* ANATOMY */
+  .anatomy {
+    border: 2px solid var(--navy);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+  }
+  .az {
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(39,93,137,0.2);
+  }
+  .az:last-child { border-bottom: none; }
+  .az.z-hero { background: var(--navy); }
+  .az.z-kpi { background: rgba(39,93,137,0.05); }
+  .az.z-chart { background: var(--white); }
+  .az.z-tabs { background: rgba(80,196,207,0.06); }
+  .az.z-map { background: var(--white); }
+  .az.z-footer { background: var(--surface); }
+  .az-info { display: flex; flex-direction: column; gap: 2px; }
+  .az-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .az.z-hero .az-name { color: var(--white); }
+  .az-desc { font-size: 12px; color: var(--text-muted); }
+  .az.z-hero .az-desc { color: rgba(255,255,255,0.5); }
+  .az-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 100px;
+    flex-shrink: 0;
+    margin-left: 1rem;
+  }
+  .b-req { background: var(--teal); color: var(--white); }
+  .b-cond { background: var(--navy-faint); color: var(--navy); }
+  .b-opt { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; margin-bottom: 2rem; }
+  .checklist li {
+    display: flex;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .checklist li .cb {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .checklist li strong { color: var(--text); font-weight: 600; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 2.5rem 2.5rem;
+    border-top: 2px solid rgba(80,196,207,0.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-left { font-size: 13px; color: rgba(255,255,255,0.55); }
+  .footer-left strong { color: rgba(255,255,255,0.85); }
+  .footer-version {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    opacity: 0.75;
+  }
+
+  /* DERMADRY SVG LOGO - REUSABLE COMPONENT */
+  /* Usage: copy the SVG block below, set width/height as needed */
+  /* viewBox="0 0 610 628" - maintain aspect ratio always */
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-brand">
+    <!-- DERMADRY LOGO SVG - REUSABLE COMPONENT -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="29" viewBox="0 0 610 628" role="img" aria-label="Dermadry">
+      <path fill="#295F8C" fill-rule="evenodd" d="M 176.0 4.0 L 176.0 155.0 L 253.0 155.0 L 253.0 80.0 L 254.0 79.0 L 401.0 79.0 L 402.0 80.0 L 409.0 80.0 L 410.0 81.0 L 415.0 81.0 L 416.0 82.0 L 419.0 82.0 L 420.0 83.0 L 427.0 84.0 L 428.0 85.0 L 430.0 85.0 L 431.0 86.0 L 433.0 86.0 L 434.0 87.0 L 439.0 88.0 L 442.0 90.0 L 444.0 90.0 L 460.0 98.0 L 462.0 100.0 L 465.0 101.0 L 467.0 103.0 L 471.0 105.0 L 474.0 108.0 L 475.0 108.0 L 492.0 123.0 L 492.0 124.0 L 500.0 132.0 L 500.0 133.0 L 507.0 141.0 L 507.0 142.0 L 511.0 147.0 L 512.0 150.0 L 514.0 152.0 L 522.0 168.0 L 522.0 170.0 L 524.0 173.0 L 524.0 175.0 L 525.0 176.0 L 525.0 178.0 L 526.0 179.0 L 526.0 181.0 L 528.0 185.0 L 528.0 188.0 L 529.0 189.0 L 529.0 192.0 L 530.0 193.0 L 530.0 196.0 L 531.0 197.0 L 531.0 202.0 L 532.0 203.0 L 532.0 209.0 L 533.0 210.0 L 533.0 240.0 L 532.0 241.0 L 532.0 248.0 L 531.0 249.0 L 531.0 253.0 L 530.0 254.0 L 530.0 258.0 L 529.0 259.0 L 528.0 266.0 L 527.0 267.0 L 527.0 269.0 L 526.0 270.0 L 525.0 275.0 L 523.0 278.0 L 523.0 280.0 L 521.0 283.0 L 521.0 285.0 L 516.0 295.0 L 514.0 297.0 L 512.0 302.0 L 510.0 304.0 L 510.0 305.0 L 508.0 307.0 L 506.0 311.0 L 502.0 315.0 L 502.0 316.0 L 498.0 320.0 L 498.0 321.0 L 483.0 336.0 L 482.0 336.0 L 473.0 344.0 L 472.0 344.0 L 461.0 352.0 L 443.0 361.0 L 441.0 361.0 L 438.0 363.0 L 436.0 363.0 L 435.0 364.0 L 433.0 364.0 L 429.0 366.0 L 426.0 366.0 L 422.0 368.0 L 418.0 368.0 L 417.0 369.0 L 413.0 369.0 L 412.0 370.0 L 407.0 370.0 L 406.0 371.0 L 397.0 371.0 L 396.0 372.0 L 378.0 372.0 L 377.0 371.0 L 368.0 371.0 L 367.0 370.0 L 361.0 370.0 L 360.0 369.0 L 356.0 369.0 L 355.0 368.0 L 348.0 367.0 L 347.0 366.0 L 345.0 366.0 L 344.0 365.0 L 342.0 365.0 L 341.0 364.0 L 339.0 364.0 L 338.0 363.0 L 333.0 362.0 L 328.0 359.0 L 326.0 359.0 L 318.0 355.0 L 316.0 353.0 L 311.0 351.0 L 309.0 349.0 L 308.0 349.0 L 306.0 347.0 L 302.0 345.0 L 299.0 342.0 L 298.0 342.0 L 294.0 338.0 L 293.0 338.0 L 274.0 319.0 L 274.0 318.0 L 270.0 314.0 L 270.0 313.0 L 267.0 310.0 L 267.0 309.0 L 261.0 301.0 L 253.0 285.0 L 174.0 285.0 L 175.0 292.0 L 176.0 293.0 L 176.0 295.0 L 177.0 296.0 L 177.0 298.0 L 178.0 299.0 L 179.0 304.0 L 181.0 307.0 L 181.0 309.0 L 183.0 312.0 L 183.0 314.0 L 193.0 334.0 L 195.0 336.0 L 196.0 339.0 L 198.0 341.0 L 199.0 344.0 L 201.0 346.0 L 201.0 347.0 L 203.0 349.0 L 205.0 353.0 L 208.0 356.0 L 208.0 357.0 L 211.0 360.0 L 211.0 361.0 L 214.0 364.0 L 214.0 365.0 L 220.0 371.0 L 220.0 372.0 L 240.0 392.0 L 241.0 392.0 L 247.0 398.0 L 248.0 398.0 L 259.0 407.0 L 260.0 407.0 L 271.0 415.0 L 276.0 417.0 L 278.0 419.0 L 298.0 429.0 L 300.0 429.0 L 305.0 432.0 L 307.0 432.0 L 308.0 433.0 L 313.0 434.0 L 319.0 437.0 L 322.0 437.0 L 326.0 439.0 L 329.0 439.0 L 330.0 440.0 L 333.0 440.0 L 334.0 441.0 L 337.0 441.0 L 338.0 442.0 L 341.0 442.0 L 342.0 443.0 L 347.0 443.0 L 348.0 444.0 L 353.0 444.0 L 354.0 445.0 L 360.0 445.0 L 361.0 446.0 L 371.0 446.0 L 372.0 447.0 L 402.0 447.0 L 403.0 446.0 L 412.0 446.0 L 413.0 445.0 L 420.0 445.0 L 421.0 444.0 L 426.0 444.0 L 427.0 443.0 L 431.0 443.0 L 432.0 442.0 L 436.0 442.0 L 437.0 441.0 L 440.0 441.0 L 441.0 440.0 L 448.0 439.0 L 449.0 438.0 L 451.0 438.0 L 452.0 437.0 L 454.0 437.0 L 455.0 436.0 L 457.0 436.0 L 458.0 435.0 L 460.0 435.0 L 461.0 434.0 L 466.0 433.0 L 476.0 428.0 L 478.0 428.0 L 494.0 420.0 L 496.0 418.0 L 501.0 416.0 L 503.0 414.0 L 504.0 414.0 L 506.0 412.0 L 507.0 412.0 L 509.0 410.0 L 510.0 410.0 L 512.0 408.0 L 516.0 406.0 L 519.0 403.0 L 520.0 403.0 L 523.0 400.0 L 524.0 400.0 L 528.0 396.0 L 529.0 396.0 L 535.0 390.0 L 536.0 390.0 L 551.0 375.0 L 551.0 374.0 L 558.0 367.0 L 558.0 366.0 L 562.0 362.0 L 562.0 361.0 L 568.0 354.0 L 568.0 353.0 L 574.0 345.0 L 575.0 342.0 L 577.0 340.0 L 578.0 337.0 L 580.0 335.0 L 591.0 313.0 L 591.0 311.0 L 595.0 303.0 L 595.0 301.0 L 596.0 300.0 L 596.0 298.0 L 597.0 297.0 L 597.0 295.0 L 598.0 294.0 L 598.0 292.0 L 600.0 288.0 L 600.0 285.0 L 602.0 281.0 L 602.0 277.0 L 603.0 276.0 L 603.0 273.0 L 604.0 272.0 L 605.0 263.0 L 606.0 262.0 L 606.0 256.0 L 607.0 255.0 L 607.0 247.0 L 608.0 246.0 L 608.0 204.0 L 607.0 203.0 L 607.0 196.0 L 606.0 195.0 L 606.0 189.0 L 605.0 188.0 L 605.0 183.0 L 604.0 182.0 L 604.0 178.0 L 603.0 177.0 L 603.0 174.0 L 602.0 173.0 L 601.0 166.0 L 599.0 162.0 L 599.0 159.0 L 598.0 158.0 L 597.0 153.0 L 595.0 150.0 L 594.0 145.0 L 592.0 142.0 L 592.0 140.0 L 589.0 135.0 L 589.0 133.0 L 582.0 119.0 L 580.0 117.0 L 578.0 112.0 L 576.0 110.0 L 575.0 107.0 L 573.0 105.0 L 573.0 104.0 L 571.0 102.0 L 569.0 98.0 L 566.0 95.0 L 566.0 94.0 L 563.0 91.0 L 563.0 90.0 L 560.0 87.0 L 560.0 86.0 L 555.0 81.0 L 555.0 80.0 L 532.0 57.0 L 531.0 57.0 L 526.0 52.0 L 525.0 52.0 L 522.0 49.0 L 521.0 49.0 L 518.0 46.0 L 517.0 46.0 L 514.0 43.0 L 513.0 43.0 L 505.0 37.0 L 495.0 32.0 L 493.0 30.0 L 479.0 23.0 L 477.0 23.0 L 472.0 20.0 L 470.0 20.0 L 467.0 18.0 L 462.0 17.0 L 456.0 14.0 L 453.0 14.0 L 452.0 13.0 L 450.0 13.0 L 446.0 11.0 L 443.0 11.0 L 442.0 10.0 L 439.0 10.0 L 438.0 9.0 L 434.0 9.0 L 433.0 8.0 L 429.0 8.0 L 428.0 7.0 L 424.0 7.0 L 423.0 6.0 L 417.0 6.0 L 416.0 5.0 L 408.0 5.0 L 407.0 4.0 Z"/>
+      <path fill="#53C5CF" fill-rule="evenodd" d="M 3.0 182.0 L 3.0 423.0 L 4.0 424.0 L 4.0 432.0 L 5.0 433.0 L 5.0 439.0 L 6.0 440.0 L 6.0 445.0 L 7.0 446.0 L 7.0 450.0 L 8.0 451.0 L 8.0 454.0 L 9.0 455.0 L 9.0 458.0 L 10.0 459.0 L 11.0 466.0 L 12.0 467.0 L 12.0 469.0 L 13.0 470.0 L 13.0 472.0 L 14.0 473.0 L 14.0 475.0 L 15.0 476.0 L 15.0 478.0 L 16.0 479.0 L 17.0 484.0 L 23.0 496.0 L 23.0 498.0 L 28.0 508.0 L 30.0 510.0 L 32.0 515.0 L 34.0 517.0 L 35.0 520.0 L 39.0 525.0 L 40.0 528.0 L 43.0 531.0 L 45.0 535.0 L 52.0 543.0 L 52.0 544.0 L 57.0 549.0 L 57.0 550.0 L 78.0 571.0 L 79.0 571.0 L 84.0 576.0 L 85.0 576.0 L 89.0 580.0 L 90.0 580.0 L 93.0 583.0 L 97.0 585.0 L 100.0 588.0 L 106.0 591.0 L 111.0 595.0 L 116.0 597.0 L 118.0 599.0 L 132.0 606.0 L 134.0 606.0 L 139.0 609.0 L 141.0 609.0 L 144.0 611.0 L 149.0 612.0 L 155.0 615.0 L 158.0 615.0 L 159.0 616.0 L 161.0 616.0 L 165.0 618.0 L 168.0 618.0 L 169.0 619.0 L 172.0 619.0 L 173.0 620.0 L 177.0 620.0 L 178.0 621.0 L 181.0 621.0 L 182.0 622.0 L 187.0 622.0 L 188.0 623.0 L 194.0 623.0 L 195.0 624.0 L 202.0 624.0 L 203.0 625.0 L 245.0 625.0 L 246.0 624.0 L 254.0 624.0 L 255.0 623.0 L 261.0 623.0 L 262.0 622.0 L 266.0 622.0 L 267.0 621.0 L 271.0 621.0 L 272.0 620.0 L 276.0 620.0 L 277.0 619.0 L 280.0 619.0 L 284.0 617.0 L 287.0 617.0 L 288.0 616.0 L 290.0 616.0 L 291.0 615.0 L 293.0 615.0 L 294.0 614.0 L 296.0 614.0 L 297.0 613.0 L 302.0 612.0 L 310.0 608.0 L 312.0 608.0 L 334.0 597.0 L 336.0 595.0 L 339.0 594.0 L 341.0 592.0 L 344.0 591.0 L 346.0 589.0 L 347.0 589.0 L 349.0 587.0 L 353.0 585.0 L 356.0 582.0 L 357.0 582.0 L 360.0 579.0 L 361.0 579.0 L 366.0 574.0 L 367.0 574.0 L 373.0 568.0 L 374.0 568.0 L 388.0 554.0 L 388.0 553.0 L 395.0 546.0 L 395.0 545.0 L 399.0 541.0 L 399.0 540.0 L 405.0 533.0 L 405.0 532.0 L 413.0 521.0 L 414.0 518.0 L 416.0 516.0 L 418.0 511.0 L 420.0 509.0 L 426.0 497.0 L 426.0 495.0 L 429.0 490.0 L 429.0 488.0 L 431.0 485.0 L 431.0 483.0 L 433.0 480.0 L 433.0 478.0 L 435.0 474.0 L 353.0 474.0 L 351.0 478.0 L 343.0 489.0 L 343.0 490.0 L 336.0 498.0 L 336.0 499.0 L 320.0 515.0 L 319.0 515.0 L 310.0 523.0 L 309.0 523.0 L 301.0 529.0 L 298.0 530.0 L 296.0 532.0 L 284.0 538.0 L 282.0 538.0 L 279.0 540.0 L 277.0 540.0 L 274.0 542.0 L 272.0 542.0 L 271.0 543.0 L 269.0 543.0 L 265.0 545.0 L 258.0 546.0 L 257.0 547.0 L 253.0 547.0 L 252.0 548.0 L 248.0 548.0 L 247.0 549.0 L 240.0 549.0 L 239.0 550.0 L 209.0 550.0 L 208.0 549.0 L 202.0 549.0 L 201.0 548.0 L 196.0 548.0 L 195.0 547.0 L 192.0 547.0 L 191.0 546.0 L 184.0 545.0 L 183.0 544.0 L 181.0 544.0 L 180.0 543.0 L 178.0 543.0 L 177.0 542.0 L 172.0 541.0 L 169.0 539.0 L 167.0 539.0 L 151.0 531.0 L 149.0 529.0 L 146.0 528.0 L 140.0 523.0 L 136.0 521.0 L 132.0 517.0 L 131.0 517.0 L 111.0 497.0 L 111.0 496.0 L 107.0 492.0 L 107.0 491.0 L 99.0 480.0 L 98.0 477.0 L 96.0 475.0 L 89.0 461.0 L 89.0 459.0 L 87.0 456.0 L 87.0 454.0 L 86.0 453.0 L 86.0 451.0 L 85.0 450.0 L 85.0 448.0 L 83.0 444.0 L 83.0 441.0 L 82.0 440.0 L 82.0 437.0 L 81.0 436.0 L 81.0 432.0 L 80.0 431.0 L 80.0 426.0 L 79.0 425.0 L 79.0 418.0 L 78.0 417.0 L 78.0 280.0 L 77.0 279.0 L 77.0 258.0 L 78.0 257.0 L 233.0 257.0 L 234.0 258.0 L 243.0 258.0 L 244.0 259.0 L 249.0 259.0 L 250.0 260.0 L 255.0 260.0 L 256.0 261.0 L 263.0 262.0 L 264.0 263.0 L 266.0 263.0 L 267.0 264.0 L 269.0 264.0 L 270.0 265.0 L 272.0 265.0 L 273.0 266.0 L 278.0 267.0 L 283.0 270.0 L 285.0 270.0 L 293.0 274.0 L 295.0 276.0 L 300.0 278.0 L 302.0 280.0 L 303.0 280.0 L 305.0 282.0 L 309.0 284.0 L 316.0 290.0 L 317.0 290.0 L 325.0 298.0 L 326.0 298.0 L 330.0 302.0 L 330.0 303.0 L 338.0 311.0 L 338.0 312.0 L 341.0 315.0 L 341.0 316.0 L 344.0 319.0 L 344.0 320.0 L 350.0 328.0 L 351.0 331.0 L 353.0 333.0 L 354.0 336.0 L 356.0 338.0 L 358.0 343.0 L 437.0 343.0 L 436.0 341.0 L 436.0 337.0 L 435.0 336.0 L 435.0 334.0 L 434.0 333.0 L 434.0 331.0 L 433.0 330.0 L 433.0 328.0 L 432.0 327.0 L 431.0 322.0 L 428.0 317.0 L 428.0 315.0 L 417.0 293.0 L 415.0 291.0 L 414.0 288.0 L 412.0 286.0 L 412.0 285.0 L 410.0 283.0 L 410.0 282.0 L 408.0 280.0 L 408.0 279.0 L 406.0 277.0 L 404.0 273.0 L 397.0 265.0 L 397.0 264.0 L 392.0 259.0 L 392.0 258.0 L 370.0 236.0 L 369.0 236.0 L 364.0 231.0 L 363.0 231.0 L 355.0 224.0 L 354.0 224.0 L 352.0 222.0 L 351.0 222.0 L 340.0 214.0 L 337.0 213.0 L 335.0 211.0 L 313.0 200.0 L 311.0 200.0 L 306.0 197.0 L 304.0 197.0 L 303.0 196.0 L 298.0 195.0 L 295.0 193.0 L 292.0 193.0 L 291.0 192.0 L 289.0 192.0 L 285.0 190.0 L 282.0 190.0 L 281.0 189.0 L 278.0 189.0 L 277.0 188.0 L 274.0 188.0 L 273.0 187.0 L 269.0 187.0 L 268.0 186.0 L 264.0 186.0 L 263.0 185.0 L 258.0 185.0 L 257.0 184.0 L 250.0 184.0 L 249.0 183.0 L 239.0 183.0 L 238.0 182.0 Z"/>
+    </svg>
+    <div class="nav-divider"></div>
+    <span class="nav-title">AIBIS</span>
+  </div>
+  <ul>
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#type">Type</a></li>
+    <li><a href="#logo">Logo</a></li>
+    <li><a href="#layout">Layout</a></li>
+    <li><a href="#charts">Charts</a></li>
+    <li><a href="#icons">Icons</a></li>
+    <li><a href="#voice">Voice</a></li>
+    <li><a href="#components">Components</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-ring hero-ring-1"></div>
+  <div class="hero-ring hero-ring-2"></div>
+  <p class="hero-eyebrow">Dermadry AIBIS &nbsp;·&nbsp; v1.0</p>
+  <h1>One identity.<br><em>Every output.</em></h1>
+  <p class="hero-sub">This document defines how every Dermadry team deliverable looks, sounds, and feels. Whether the output is a dataset analysis, an HTML report, or an interactive chart, this system governs it. Follow these standards and every output will be instantly recognizable as Dermadry.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">3 Brand Colors</span>
+    <span class="hero-pill">Montserrat Only</span>
+    <span class="hero-pill">Max 6 Hero Numbers</span>
+    <span class="hero-pill">Plotly.js Charts</span>
+    <span class="hero-pill">Inline SVG Logo</span>
+    <span class="hero-pill">No Card Shadows</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 01 COLORS -->
+<section id="colors">
+  <p class="sec-eyebrow">01 &mdash; Color System</p>
+  <h2 class="sec-title">The Dermadry Palette</h2>
+  <p class="sec-intro">Three primary colors, always used with intention. Navy is the foundation. Teal is the accent. White is every page background. Gold is reserved for standout moments only, not decoration.</p>
+
+  <div class="color-grid">
+    <div class="swatch">
+      <div class="swatch-face" style="background:#275D89;"></div>
+      <div class="swatch-body">
+        <div class="swatch-name">Navy</div>
+        <div class="swatch-hex">#275D89</div>
+        <div class="swatch-desc">Primary brand color. All headers, nav, hero zones, dominant chart series, and structural elements.</div>
+        <span class="swatch-badge" style="background:#e8f1f8; color:#275D89;">Primary</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-face" style="background:#50C4CF;"></div>
+      <div class="swatch-body">
+        <div class="swatch-name">Teal</div>
+        <div class="swatch-hex">#50C4CF</div>
+        <div class="swatch-desc">Accent color. Active states, secondary chart series, tab indicators, positive trends, callout marks.</div>
+        <span class="swatch-badge" style="background:#e2f7f8; color:#35a0aa;">Accent</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-face" style="background:#FFFFFF; border-bottom: 1px solid var(--border);"></div>
+      <div class="swatch-body">
+        <div class="swatch-name">White</div>
+        <div class="swatch-hex">#FFFFFF</div>
+        <div class="swatch-desc">All page backgrounds. Every HTML output uses pure white. No off-whites, no tints, no gray backgrounds.</div>
+        <span class="swatch-badge" style="background:#f0f1f2; color:#4e5868;">Background</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-face" style="background:#d9b800;"></div>
+      <div class="swatch-body">
+        <div class="swatch-name">Gold</div>
+        <div class="swatch-hex">#d9b800</div>
+        <div class="swatch-desc">Reserved for standout KPI numbers and critical alerts only. Not a decorative color. Use sparingly.</div>
+        <span class="swatch-badge" style="background:#fdf8dc; color:#9a8200;">Reserved</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="subsec-label">Data Visualization Series Order</p>
+  <div class="viz-palette">
+    <div class="viz-swatch">
+      <div class="viz-face" style="background:#275D89;"></div>
+      <div class="viz-body">
+        <div class="viz-order">Series 1</div>
+        <div class="viz-hex">#275D89</div>
+        <div class="viz-role">Primary metric</div>
+      </div>
+    </div>
+    <div class="viz-swatch">
+      <div class="viz-face" style="background:#50C4CF;"></div>
+      <div class="viz-body">
+        <div class="viz-order">Series 2</div>
+        <div class="viz-hex">#50C4CF</div>
+        <div class="viz-role">Secondary metric</div>
+      </div>
+    </div>
+    <div class="viz-swatch">
+      <div class="viz-face" style="background:#3a7ab5;"></div>
+      <div class="viz-body">
+        <div class="viz-order">Series 3</div>
+        <div class="viz-hex">#3a7ab5</div>
+        <div class="viz-role">Navy mid tint</div>
+      </div>
+    </div>
+    <div class="viz-swatch">
+      <div class="viz-face" style="background:#a0dfe4;"></div>
+      <div class="viz-body">
+        <div class="viz-order">Series 4</div>
+        <div class="viz-hex">#a0dfe4</div>
+        <div class="viz-role">Teal light tint</div>
+      </div>
+    </div>
+    <div class="viz-swatch">
+      <div class="viz-face" style="background:#d9b800;"></div>
+      <div class="viz-body">
+        <div class="viz-order">Series 5</div>
+        <div class="viz-hex">#d9b800</div>
+        <div class="viz-role">Gold — standout only</div>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:13px; color:var(--text-muted);">Gold in charts is reserved for the metric that requires standout emphasis. Do not use it as a default series color. For positive/negative delta states, use <code>#1a7a4a</code> and <code>#b83232</code> only when meaning is explicit and labeled.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- 02 TYPOGRAPHY -->
+<section id="type">
+  <p class="sec-eyebrow">02 &mdash; Typography</p>
+  <h2 class="sec-title">Montserrat, exclusively.</h2>
+  <p class="sec-intro">One typeface across every output. Weight variation creates all hierarchy. Montserrat must be loaded before rendering. No system font substitutes, no fallback styling that uses a different face.</p>
+
+  <div class="code-label">Google Fonts import</div>
+  <div class="code"><span class="c-comment">&lt;!-- Paste inside &lt;head&gt; --&gt;</span>
+<span class="c-key">&lt;link</span> href=<span class="c-str">"https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&amp;display=swap"</span> rel=<span class="c-str">"stylesheet"</span><span class="c-key">&gt;</span>
+
+<span class="c-comment">/* CSS variable */</span>
+<span class="c-key">--font:</span> <span class="c-str">'Montserrat'</span>, sans-serif;
+<span class="c-key">body</span> { <span class="c-key">font-family:</span> <span class="c-val">var(--font)</span>; }</div>
+
+  <div class="type-scale">
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Hero / KPI Number</div>
+        <div class="type-meta-spec">800 weight · 40-56px</div>
+      </div>
+      <div class="type-sample" style="font-size:48px; font-weight:800; color:var(--navy); line-height:1; white-space:nowrap; overflow:hidden;">48,291</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Headline H1</div>
+        <div class="type-meta-spec">800 weight · 32-40px · 1.15 lh</div>
+      </div>
+      <div class="type-sample" style="font-size:34px; font-weight:800; color:var(--navy); line-height:1.15;">Monthly Performance Report</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Headline H2</div>
+        <div class="type-meta-spec">700 weight · 22px · 1.25 lh</div>
+      </div>
+      <div class="type-sample" style="font-size:22px; font-weight:700; color:var(--navy);">Key Findings and Trends</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Headline H3</div>
+        <div class="type-meta-spec">700 weight · 17px · 1.35 lh</div>
+      </div>
+      <div class="type-sample" style="font-size:17px; font-weight:700; color:var(--navy);">Week-over-Week Breakdown</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Body Text</div>
+        <div class="type-meta-spec">400 weight · 15px · 1.75 lh</div>
+      </div>
+      <div class="type-sample" style="font-size:15px; font-weight:400; color:var(--text); max-width:580px;">Revenue grew 12% month over month, driven by new customer acquisition in the enterprise segment. This is the strongest quarter since Q1 of last year.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Eyebrow / Label</div>
+        <div class="type-meta-spec">700 weight · 11px · 0.2em spacing</div>
+      </div>
+      <div class="type-sample" style="font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--teal);">Revenue Analytics · Q4 2024</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Caption / Source</div>
+        <div class="type-meta-spec">500 weight · 12px · muted</div>
+      </div>
+      <div class="type-sample" style="font-size:12px; font-weight:500; color:var(--text-muted);">Source: Internal sales database · Last updated: 15 May 2026</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 03 LOGO -->
+<section id="logo">
+  <p class="sec-eyebrow">03 &mdash; Logo</p>
+  <h2 class="sec-title">Inline SVG, always.</h2>
+  <p class="sec-intro">The Dermadry logo is an inline SVG. No image files. No external dependencies. Copy the code block below into any HTML output. It scales to any size without quality loss. The viewBox is <code>0 0 610 628</code> and must never be changed.</p>
+
+  <div class="logo-grid">
+    <div class="logo-box">
+      <svg xmlns="http://www.w3.org/2000/svg" width="72" height="74" viewBox="0 0 610 628" role="img" aria-label="Dermadry">
+        <path fill="#295F8C" fill-rule="evenodd" d="M 176.0 4.0 L 176.0 155.0 L 253.0 155.0 L 253.0 80.0 L 254.0 79.0 L 401.0 79.0 L 402.0 80.0 L 409.0 80.0 L 410.0 81.0 L 415.0 81.0 L 416.0 82.0 L 419.0 82.0 L 420.0 83.0 L 427.0 84.0 L 428.0 85.0 L 430.0 85.0 L 431.0 86.0 L 433.0 86.0 L 434.0 87.0 L 439.0 88.0 L 442.0 90.0 L 444.0 90.0 L 460.0 98.0 L 462.0 100.0 L 465.0 101.0 L 467.0 103.0 L 471.0 105.0 L 474.0 108.0 L 475.0 108.0 L 492.0 123.0 L 492.0 124.0 L 500.0 132.0 L 500.0 133.0 L 507.0 141.0 L 507.0 142.0 L 511.0 147.0 L 512.0 150.0 L 514.0 152.0 L 522.0 168.0 L 522.0 170.0 L 524.0 173.0 L 524.0 175.0 L 525.0 176.0 L 525.0 178.0 L 526.0 179.0 L 526.0 181.0 L 528.0 185.0 L 528.0 188.0 L 529.0 189.0 L 529.0 192.0 L 530.0 193.0 L 530.0 196.0 L 531.0 197.0 L 531.0 202.0 L 532.0 203.0 L 532.0 209.0 L 533.0 210.0 L 533.0 240.0 L 532.0 241.0 L 532.0 248.0 L 531.0 249.0 L 531.0 253.0 L 530.0 254.0 L 530.0 258.0 L 529.0 259.0 L 528.0 266.0 L 527.0 267.0 L 527.0 269.0 L 526.0 270.0 L 525.0 275.0 L 523.0 278.0 L 523.0 280.0 L 521.0 283.0 L 521.0 285.0 L 516.0 295.0 L 514.0 297.0 L 512.0 302.0 L 510.0 304.0 L 510.0 305.0 L 508.0 307.0 L 506.0 311.0 L 502.0 315.0 L 502.0 316.0 L 498.0 320.0 L 498.0 321.0 L 483.0 336.0 L 482.0 336.0 L 473.0 344.0 L 472.0 344.0 L 461.0 352.0 L 443.0 361.0 L 441.0 361.0 L 438.0 363.0 L 436.0 363.0 L 435.0 364.0 L 433.0 364.0 L 429.0 366.0 L 426.0 366.0 L 422.0 368.0 L 418.0 368.0 L 417.0 369.0 L 413.0 369.0 L 412.0 370.0 L 407.0 370.0 L 406.0 371.0 L 397.0 371.0 L 396.0 372.0 L 378.0 372.0 L 377.0 371.0 L 368.0 371.0 L 367.0 370.0 L 361.0 370.0 L 360.0 369.0 L 356.0 369.0 L 355.0 368.0 L 348.0 367.0 L 347.0 366.0 L 345.0 366.0 L 344.0 365.0 L 342.0 365.0 L 341.0 364.0 L 339.0 364.0 L 338.0 363.0 L 333.0 362.0 L 328.0 359.0 L 326.0 359.0 L 318.0 355.0 L 316.0 353.0 L 311.0 351.0 L 309.0 349.0 L 308.0 349.0 L 306.0 347.0 L 302.0 345.0 L 299.0 342.0 L 298.0 342.0 L 294.0 338.0 L 293.0 338.0 L 274.0 319.0 L 274.0 318.0 L 270.0 314.0 L 270.0 313.0 L 267.0 310.0 L 267.0 309.0 L 261.0 301.0 L 253.0 285.0 L 174.0 285.0 L 175.0 292.0 L 176.0 293.0 L 176.0 295.0 L 177.0 296.0 L 177.0 298.0 L 178.0 299.0 L 179.0 304.0 L 181.0 307.0 L 181.0 309.0 L 183.0 312.0 L 183.0 314.0 L 193.0 334.0 L 195.0 336.0 L 196.0 339.0 L 198.0 341.0 L 199.0 344.0 L 201.0 346.0 L 201.0 347.0 L 203.0 349.0 L 205.0 353.0 L 208.0 356.0 L 208.0 357.0 L 211.0 360.0 L 211.0 361.0 L 214.0 364.0 L 214.0 365.0 L 220.0 371.0 L 220.0 372.0 L 240.0 392.0 L 241.0 392.0 L 247.0 398.0 L 248.0 398.0 L 259.0 407.0 L 260.0 407.0 L 271.0 415.0 L 276.0 417.0 L 278.0 419.0 L 298.0 429.0 L 300.0 429.0 L 305.0 432.0 L 307.0 432.0 L 308.0 433.0 L 313.0 434.0 L 319.0 437.0 L 322.0 437.0 L 326.0 439.0 L 329.0 439.0 L 330.0 440.0 L 333.0 440.0 L 334.0 441.0 L 337.0 441.0 L 338.0 442.0 L 341.0 442.0 L 342.0 443.0 L 347.0 443.0 L 348.0 444.0 L 353.0 444.0 L 354.0 445.0 L 360.0 445.0 L 361.0 446.0 L 371.0 446.0 L 372.0 447.0 L 402.0 447.0 L 403.0 446.0 L 412.0 446.0 L 413.0 445.0 L 420.0 445.0 L 421.0 444.0 L 426.0 444.0 L 427.0 443.0 L 431.0 443.0 L 432.0 442.0 L 436.0 442.0 L 437.0 441.0 L 440.0 441.0 L 441.0 440.0 L 448.0 439.0 L 449.0 438.0 L 451.0 438.0 L 452.0 437.0 L 454.0 437.0 L 455.0 436.0 L 457.0 436.0 L 458.0 435.0 L 460.0 435.0 L 461.0 434.0 L 466.0 433.0 L 476.0 428.0 L 478.0 428.0 L 494.0 420.0 L 496.0 418.0 L 501.0 416.0 L 503.0 414.0 L 504.0 414.0 L 506.0 412.0 L 507.0 412.0 L 509.0 410.0 L 510.0 410.0 L 512.0 408.0 L 516.0 406.0 L 519.0 403.0 L 520.0 403.0 L 523.0 400.0 L 524.0 400.0 L 528.0 396.0 L 529.0 396.0 L 535.0 390.0 L 536.0 390.0 L 551.0 375.0 L 551.0 374.0 L 558.0 367.0 L 558.0 366.0 L 562.0 362.0 L 562.0 361.0 L 568.0 354.0 L 568.0 353.0 L 574.0 345.0 L 575.0 342.0 L 577.0 340.0 L 578.0 337.0 L 580.0 335.0 L 591.0 313.0 L 591.0 311.0 L 595.0 303.0 L 595.0 301.0 L 596.0 300.0 L 596.0 298.0 L 597.0 297.0 L 597.0 295.0 L 598.0 294.0 L 598.0 292.0 L 600.0 288.0 L 600.0 285.0 L 602.0 281.0 L 602.0 277.0 L 603.0 276.0 L 603.0 273.0 L 604.0 272.0 L 605.0 263.0 L 606.0 262.0 L 606.0 256.0 L 607.0 255.0 L 607.0 247.0 L 608.0 246.0 L 608.0 204.0 L 607.0 203.0 L 607.0 196.0 L 606.0 195.0 L 606.0 189.0 L 605.0 188.0 L 605.0 183.0 L 604.0 182.0 L 604.0 178.0 L 603.0 177.0 L 603.0 174.0 L 602.0 173.0 L 601.0 166.0 L 599.0 162.0 L 599.0 159.0 L 598.0 158.0 L 597.0 153.0 L 595.0 150.0 L 594.0 145.0 L 592.0 142.0 L 592.0 140.0 L 589.0 135.0 L 589.0 133.0 L 582.0 119.0 L 580.0 117.0 L 578.0 112.0 L 576.0 110.0 L 575.0 107.0 L 573.0 105.0 L 573.0 104.0 L 571.0 102.0 L 569.0 98.0 L 566.0 95.0 L 566.0 94.0 L 563.0 91.0 L 563.0 90.0 L 560.0 87.0 L 560.0 86.0 L 555.0 81.0 L 555.0 80.0 L 532.0 57.0 L 531.0 57.0 L 526.0 52.0 L 525.0 52.0 L 522.0 49.0 L 521.0 49.0 L 518.0 46.0 L 517.0 46.0 L 514.0 43.0 L 513.0 43.0 L 505.0 37.0 L 495.0 32.0 L 493.0 30.0 L 479.0 23.0 L 477.0 23.0 L 472.0 20.0 L 470.0 20.0 L 467.0 18.0 L 462.0 17.0 L 456.0 14.0 L 453.0 14.0 L 452.0 13.0 L 450.0 13.0 L 446.0 11.0 L 443.0 11.0 L 442.0 10.0 L 439.0 10.0 L 438.0 9.0 L 434.0 9.0 L 433.0 8.0 L 429.0 8.0 L 428.0 7.0 L 424.0 7.0 L 423.0 6.0 L 417.0 6.0 L 416.0 5.0 L 408.0 5.0 L 407.0 4.0 Z"/>
+        <path fill="#53C5CF" fill-rule="evenodd" d="M 3.0 182.0 L 3.0 423.0 L 4.0 424.0 L 4.0 432.0 L 5.0 433.0 L 5.0 439.0 L 6.0 440.0 L 6.0 445.0 L 7.0 446.0 L 7.0 450.0 L 8.0 451.0 L 8.0 454.0 L 9.0 455.0 L 9.0 458.0 L 10.0 459.0 L 11.0 466.0 L 12.0 467.0 L 12.0 469.0 L 13.0 470.0 L 13.0 472.0 L 14.0 473.0 L 14.0 475.0 L 15.0 476.0 L 15.0 478.0 L 16.0 479.0 L 17.0 484.0 L 23.0 496.0 L 23.0 498.0 L 28.0 508.0 L 30.0 510.0 L 32.0 515.0 L 34.0 517.0 L 35.0 520.0 L 39.0 525.0 L 40.0 528.0 L 43.0 531.0 L 45.0 535.0 L 52.0 543.0 L 52.0 544.0 L 57.0 549.0 L 57.0 550.0 L 78.0 571.0 L 79.0 571.0 L 84.0 576.0 L 85.0 576.0 L 89.0 580.0 L 90.0 580.0 L 93.0 583.0 L 97.0 585.0 L 100.0 588.0 L 106.0 591.0 L 111.0 595.0 L 116.0 597.0 L 118.0 599.0 L 132.0 606.0 L 134.0 606.0 L 139.0 609.0 L 141.0 609.0 L 144.0 611.0 L 149.0 612.0 L 155.0 615.0 L 158.0 615.0 L 159.0 616.0 L 161.0 616.0 L 165.0 618.0 L 168.0 618.0 L 169.0 619.0 L 172.0 619.0 L 173.0 620.0 L 177.0 620.0 L 178.0 621.0 L 181.0 621.0 L 182.0 622.0 L 187.0 622.0 L 188.0 623.0 L 194.0 623.0 L 195.0 624.0 L 202.0 624.0 L 203.0 625.0 L 245.0 625.0 L 246.0 624.0 L 254.0 624.0 L 255.0 623.0 L 261.0 623.0 L 262.0 622.0 L 266.0 622.0 L 267.0 621.0 L 271.0 621.0 L 272.0 620.0 L 276.0 620.0 L 277.0 619.0 L 280.0 619.0 L 284.0 617.0 L 287.0 617.0 L 288.0 616.0 L 290.0 616.0 L 291.0 615.0 L 293.0 615.0 L 294.0 614.0 L 296.0 614.0 L 297.0 613.0 L 302.0 612.0 L 310.0 608.0 L 312.0 608.0 L 334.0 597.0 L 336.0 595.0 L 339.0 594.0 L 341.0 592.0 L 344.0 591.0 L 346.0 589.0 L 347.0 589.0 L 349.0 587.0 L 353.0 585.0 L 356.0 582.0 L 357.0 582.0 L 360.0 579.0 L 361.0 579.0 L 366.0 574.0 L 367.0 574.0 L 373.0 568.0 L 374.0 568.0 L 388.0 554.0 L 388.0 553.0 L 395.0 546.0 L 395.0 545.0 L 399.0 541.0 L 399.0 540.0 L 405.0 533.0 L 405.0 532.0 L 413.0 521.0 L 414.0 518.0 L 416.0 516.0 L 418.0 511.0 L 420.0 509.0 L 426.0 497.0 L 426.0 495.0 L 429.0 490.0 L 429.0 488.0 L 431.0 485.0 L 431.0 483.0 L 433.0 480.0 L 433.0 478.0 L 435.0 474.0 L 353.0 474.0 L 351.0 478.0 L 343.0 489.0 L 343.0 490.0 L 336.0 498.0 L 336.0 499.0 L 320.0 515.0 L 319.0 515.0 L 310.0 523.0 L 309.0 523.0 L 301.0 529.0 L 298.0 530.0 L 296.0 532.0 L 284.0 538.0 L 282.0 538.0 L 279.0 540.0 L 277.0 540.0 L 274.0 542.0 L 272.0 542.0 L 271.0 543.0 L 269.0 543.0 L 265.0 545.0 L 258.0 546.0 L 257.0 547.0 L 253.0 547.0 L 252.0 548.0 L 248.0 548.0 L 247.0 549.0 L 240.0 549.0 L 239.0 550.0 L 209.0 550.0 L 208.0 549.0 L 202.0 549.0 L 201.0 548.0 L 196.0 548.0 L 195.0 547.0 L 192.0 547.0 L 191.0 546.0 L 184.0 545.0 L 183.0 544.0 L 181.0 544.0 L 180.0 543.0 L 178.0 543.0 L 177.0 542.0 L 172.0 541.0 L 169.0 539.0 L 167.0 539.0 L 151.0 531.0 L 149.0 529.0 L 146.0 528.0 L 140.0 523.0 L 136.0 521.0 L 132.0 517.0 L 131.0 517.0 L 111.0 497.0 L 111.0 496.0 L 107.0 492.0 L 107.0 491.0 L 99.0 480.0 L 98.0 477.0 L 96.0 475.0 L 89.0 461.0 L 89.0 459.0 L 87.0 456.0 L 87.0 454.0 L 86.0 453.0 L 86.0 451.0 L 85.0 450.0 L 85.0 448.0 L 83.0 444.0 L 83.0 441.0 L 82.0 440.0 L 82.0 437.0 L 81.0 436.0 L 81.0 432.0 L 80.0 431.0 L 80.0 426.0 L 79.0 425.0 L 79.0 418.0 L 78.0 417.0 L 78.0 280.0 L 77.0 279.0 L 77.0 258.0 L 78.0 257.0 L 233.0 257.0 L 234.0 258.0 L 243.0 258.0 L 244.0 259.0 L 249.0 259.0 L 250.0 260.0 L 255.0 260.0 L 256.0 261.0 L 263.0 262.0 L 264.0 263.0 L 266.0 263.0 L 267.0 264.0 L 269.0 264.0 L 270.0 265.0 L 272.0 265.0 L 273.0 266.0 L 278.0 267.0 L 283.0 270.0 L 285.0 270.0 L 293.0 274.0 L 295.0 276.0 L 300.0 278.0 L 302.0 280.0 L 303.0 280.0 L 305.0 282.0 L 309.0 284.0 L 316.0 290.0 L 317.0 290.0 L 325.0 298.0 L 326.0 298.0 L 330.0 302.0 L 330.0 303.0 L 338.0 311.0 L 338.0 312.0 L 341.0 315.0 L 341.0 316.0 L 344.0 319.0 L 344.0 320.0 L 350.0 328.0 L 351.0 331.0 L 353.0 333.0 L 354.0 336.0 L 356.0 338.0 L 358.0 343.0 L 437.0 343.0 L 436.0 341.0 L 436.0 337.0 L 435.0 336.0 L 435.0 334.0 L 434.0 333.0 L 434.0 331.0 L 433.0 330.0 L 433.0 328.0 L 432.0 327.0 L 431.0 322.0 L 428.0 317.0 L 428.0 315.0 L 417.0 293.0 L 415.0 291.0 L 414.0 288.0 L 412.0 286.0 L 412.0 285.0 L 410.0 283.0 L 410.0 282.0 L 408.0 280.0 L 408.0 279.0 L 406.0 277.0 L 404.0 273.0 L 397.0 265.0 L 397.0 264.0 L 392.0 259.0 L 392.0 258.0 L 370.0 236.0 L 369.0 236.0 L 364.0 231.0 L 363.0 231.0 L 355.0 224.0 L 354.0 224.0 L 352.0 222.0 L 351.0 222.0 L 340.0 214.0 L 337.0 213.0 L 335.0 211.0 L 313.0 200.0 L 311.0 200.0 L 306.0 197.0 L 304.0 197.0 L 303.0 196.0 L 298.0 195.0 L 295.0 193.0 L 292.0 193.0 L 291.0 192.0 L 289.0 192.0 L 285.0 190.0 L 282.0 190.0 L 281.0 189.0 L 278.0 189.0 L 277.0 188.0 L 274.0 188.0 L 273.0 187.0 L 269.0 187.0 L 268.0 186.0 L 264.0 186.0 L 263.0 185.0 L 258.0 185.0 L 257.0 184.0 L 250.0 184.0 L 249.0 183.0 L 239.0 183.0 L 238.0 182.0 Z"/>
+      </svg>
+      <span class="logo-box-cap">Standard / Light BG</span>
+    </div>
+    <div class="logo-box dark-bg">
+      <svg xmlns="http://www.w3.org/2000/svg" width="72" height="74" viewBox="0 0 610 628" role="img" aria-label="Dermadry">
+        <path fill="rgba(255,255,255,0.9)" fill-rule="evenodd" d="M 176.0 4.0 L 176.0 155.0 L 253.0 155.0 L 253.0 80.0 L 254.0 79.0 L 401.0 79.0 L 402.0 80.0 L 409.0 80.0 L 410.0 81.0 L 415.0 81.0 L 416.0 82.0 L 419.0 82.0 L 420.0 83.0 L 427.0 84.0 L 428.0 85.0 L 430.0 85.0 L 431.0 86.0 L 433.0 86.0 L 434.0 87.0 L 439.0 88.0 L 442.0 90.0 L 444.0 90.0 L 460.0 98.0 L 462.0 100.0 L 465.0 101.0 L 467.0 103.0 L 471.0 105.0 L 474.0 108.0 L 475.0 108.0 L 492.0 123.0 L 492.0 124.0 L 500.0 132.0 L 500.0 133.0 L 507.0 141.0 L 507.0 142.0 L 511.0 147.0 L 512.0 150.0 L 514.0 152.0 L 522.0 168.0 L 522.0 170.0 L 524.0 173.0 L 524.0 175.0 L 525.0 176.0 L 525.0 178.0 L 526.0 179.0 L 526.0 181.0 L 528.0 185.0 L 528.0 188.0 L 529.0 189.0 L 529.0 192.0 L 530.0 193.0 L 530.0 196.0 L 531.0 197.0 L 531.0 202.0 L 532.0 203.0 L 532.0 209.0 L 533.0 210.0 L 533.0 240.0 L 532.0 241.0 L 532.0 248.0 L 531.0 249.0 L 531.0 253.0 L 530.0 254.0 L 530.0 258.0 L 529.0 259.0 L 528.0 266.0 L 527.0 267.0 L 527.0 269.0 L 526.0 270.0 L 525.0 275.0 L 523.0 278.0 L 523.0 280.0 L 521.0 283.0 L 521.0 285.0 L 516.0 295.0 L 514.0 297.0 L 512.0 302.0 L 510.0 304.0 L 510.0 305.0 L 508.0 307.0 L 506.0 311.0 L 502.0 315.0 L 502.0 316.0 L 498.0 320.0 L 498.0 321.0 L 483.0 336.0 L 482.0 336.0 L 473.0 344.0 L 472.0 344.0 L 461.0 352.0 L 443.0 361.0 L 441.0 361.0 L 438.0 363.0 L 436.0 363.0 L 435.0 364.0 L 433.0 364.0 L 429.0 366.0 L 426.0 366.0 L 422.0 368.0 L 418.0 368.0 L 417.0 369.0 L 413.0 369.0 L 412.0 370.0 L 407.0 370.0 L 406.0 371.0 L 397.0 371.0 L 396.0 372.0 L 378.0 372.0 L 377.0 371.0 L 368.0 371.0 L 367.0 370.0 L 361.0 370.0 L 360.0 369.0 L 356.0 369.0 L 355.0 368.0 L 348.0 367.0 L 347.0 366.0 L 345.0 366.0 L 344.0 365.0 L 342.0 365.0 L 341.0 364.0 L 339.0 364.0 L 338.0 363.0 L 333.0 362.0 L 328.0 359.0 L 326.0 359.0 L 318.0 355.0 L 316.0 353.0 L 311.0 351.0 L 309.0 349.0 L 308.0 349.0 L 306.0 347.0 L 302.0 345.0 L 299.0 342.0 L 298.0 342.0 L 294.0 338.0 L 293.0 338.0 L 274.0 319.0 L 274.0 318.0 L 270.0 314.0 L 270.0 313.0 L 267.0 310.0 L 267.0 309.0 L 261.0 301.0 L 253.0 285.0 L 174.0 285.0 L 175.0 292.0 L 176.0 293.0 L 176.0 295.0 L 177.0 296.0 L 177.0 298.0 L 178.0 299.0 L 179.0 304.0 L 181.0 307.0 L 181.0 309.0 L 183.0 312.0 L 183.0 314.0 L 193.0 334.0 L 195.0 336.0 L 196.0 339.0 L 198.0 341.0 L 199.0 344.0 L 201.0 346.0 L 201.0 347.0 L 203.0 349.0 L 205.0 353.0 L 208.0 356.0 L 208.0 357.0 L 211.0 360.0 L 211.0 361.0 L 214.0 364.0 L 214.0 365.0 L 220.0 371.0 L 220.0 372.0 L 240.0 392.0 L 241.0 392.0 L 247.0 398.0 L 248.0 398.0 L 259.0 407.0 L 260.0 407.0 L 271.0 415.0 L 276.0 417.0 L 278.0 419.0 L 298.0 429.0 L 300.0 429.0 L 305.0 432.0 L 307.0 432.0 L 308.0 433.0 L 313.0 434.0 L 319.0 437.0 L 322.0 437.0 L 326.0 439.0 L 329.0 439.0 L 330.0 440.0 L 333.0 440.0 L 334.0 441.0 L 337.0 441.0 L 338.0 442.0 L 341.0 442.0 L 342.0 443.0 L 347.0 443.0 L 348.0 444.0 L 353.0 444.0 L 354.0 445.0 L 360.0 445.0 L 361.0 446.0 L 371.0 446.0 L 372.0 447.0 L 402.0 447.0 L 403.0 446.0 L 412.0 446.0 L 413.0 445.0 L 420.0 445.0 L 421.0 444.0 L 426.0 444.0 L 427.0 443.0 L 431.0 443.0 L 432.0 442.0 L 436.0 442.0 L 437.0 441.0 L 440.0 441.0 L 441.0 440.0 L 448.0 439.0 L 449.0 438.0 L 451.0 438.0 L 452.0 437.0 L 454.0 437.0 L 455.0 436.0 L 457.0 436.0 L 458.0 435.0 L 460.0 435.0 L 461.0 434.0 L 466.0 433.0 L 476.0 428.0 L 478.0 428.0 L 494.0 420.0 L 496.0 418.0 L 501.0 416.0 L 503.0 414.0 L 504.0 414.0 L 506.0 412.0 L 507.0 412.0 L 509.0 410.0 L 510.0 410.0 L 512.0 408.0 L 516.0 406.0 L 519.0 403.0 L 520.0 403.0 L 523.0 400.0 L 524.0 400.0 L 528.0 396.0 L 529.0 396.0 L 535.0 390.0 L 536.0 390.0 L 551.0 375.0 L 551.0 374.0 L 558.0 367.0 L 558.0 366.0 L 562.0 362.0 L 562.0 361.0 L 568.0 354.0 L 568.0 353.0 L 574.0 345.0 L 575.0 342.0 L 577.0 340.0 L 578.0 337.0 L 580.0 335.0 L 591.0 313.0 L 591.0 311.0 L 595.0 303.0 L 595.0 301.0 L 596.0 300.0 L 596.0 298.0 L 597.0 297.0 L 597.0 295.0 L 598.0 294.0 L 598.0 292.0 L 600.0 288.0 L 600.0 285.0 L 602.0 281.0 L 602.0 277.0 L 603.0 276.0 L 603.0 273.0 L 604.0 272.0 L 605.0 263.0 L 606.0 262.0 L 606.0 256.0 L 607.0 255.0 L 607.0 247.0 L 608.0 246.0 L 608.0 204.0 L 607.0 203.0 L 607.0 196.0 L 606.0 195.0 L 606.0 189.0 L 605.0 188.0 L 605.0 183.0 L 604.0 182.0 L 604.0 178.0 L 603.0 177.0 L 603.0 174.0 L 602.0 173.0 L 601.0 166.0 L 599.0 162.0 L 599.0 159.0 L 598.0 158.0 L 597.0 153.0 L 595.0 150.0 L 594.0 145.0 L 592.0 142.0 L 592.0 140.0 L 589.0 135.0 L 589.0 133.0 L 582.0 119.0 L 580.0 117.0 L 578.0 112.0 L 576.0 110.0 L 575.0 107.0 L 573.0 105.0 L 573.0 104.0 L 571.0 102.0 L 569.0 98.0 L 566.0 95.0 L 566.0 94.0 L 563.0 91.0 L 563.0 90.0 L 560.0 87.0 L 560.0 86.0 L 555.0 81.0 L 555.0 80.0 L 532.0 57.0 L 531.0 57.0 L 526.0 52.0 L 525.0 52.0 L 522.0 49.0 L 521.0 49.0 L 518.0 46.0 L 517.0 46.0 L 514.0 43.0 L 513.0 43.0 L 505.0 37.0 L 495.0 32.0 L 493.0 30.0 L 479.0 23.0 L 477.0 23.0 L 472.0 20.0 L 470.0 20.0 L 467.0 18.0 L 462.0 17.0 L 456.0 14.0 L 453.0 14.0 L 452.0 13.0 L 450.0 13.0 L 446.0 11.0 L 443.0 11.0 L 442.0 10.0 L 439.0 10.0 L 438.0 9.0 L 434.0 9.0 L 433.0 8.0 L 429.0 8.0 L 428.0 7.0 L 424.0 7.0 L 423.0 6.0 L 417.0 6.0 L 416.0 5.0 L 408.0 5.0 L 407.0 4.0 Z"/>
+        <path fill="rgba(255,255,255,0.6)" fill-rule="evenodd" d="M 3.0 182.0 L 3.0 423.0 L 4.0 424.0 L 4.0 432.0 L 5.0 433.0 L 5.0 439.0 L 6.0 440.0 L 6.0 445.0 L 7.0 446.0 L 7.0 450.0 L 8.0 451.0 L 8.0 454.0 L 9.0 455.0 L 9.0 458.0 L 10.0 459.0 L 11.0 466.0 L 12.0 467.0 L 12.0 469.0 L 13.0 470.0 L 13.0 472.0 L 14.0 473.0 L 14.0 475.0 L 15.0 476.0 L 15.0 478.0 L 16.0 479.0 L 17.0 484.0 L 23.0 496.0 L 23.0 498.0 L 28.0 508.0 L 30.0 510.0 L 32.0 515.0 L 34.0 517.0 L 35.0 520.0 L 39.0 525.0 L 40.0 528.0 L 43.0 531.0 L 45.0 535.0 L 52.0 543.0 L 52.0 544.0 L 57.0 549.0 L 57.0 550.0 L 78.0 571.0 L 79.0 571.0 L 84.0 576.0 L 85.0 576.0 L 89.0 580.0 L 90.0 580.0 L 93.0 583.0 L 97.0 585.0 L 100.0 588.0 L 106.0 591.0 L 111.0 595.0 L 116.0 597.0 L 118.0 599.0 L 132.0 606.0 L 134.0 606.0 L 139.0 609.0 L 141.0 609.0 L 144.0 611.0 L 149.0 612.0 L 155.0 615.0 L 158.0 615.0 L 159.0 616.0 L 161.0 616.0 L 165.0 618.0 L 168.0 618.0 L 169.0 619.0 L 172.0 619.0 L 173.0 620.0 L 177.0 620.0 L 178.0 621.0 L 181.0 621.0 L 182.0 622.0 L 187.0 622.0 L 188.0 623.0 L 194.0 623.0 L 195.0 624.0 L 202.0 624.0 L 203.0 625.0 L 245.0 625.0 L 246.0 624.0 L 254.0 624.0 L 255.0 623.0 L 261.0 623.0 L 262.0 622.0 L 266.0 622.0 L 267.0 621.0 L 271.0 621.0 L 272.0 620.0 L 276.0 620.0 L 277.0 619.0 L 280.0 619.0 L 284.0 617.0 L 287.0 617.0 L 288.0 616.0 L 290.0 616.0 L 291.0 615.0 L 293.0 615.0 L 294.0 614.0 L 296.0 614.0 L 297.0 613.0 L 302.0 612.0 L 310.0 608.0 L 312.0 608.0 L 334.0 597.0 L 336.0 595.0 L 339.0 594.0 L 341.0 592.0 L 344.0 591.0 L 346.0 589.0 L 347.0 589.0 L 349.0 587.0 L 353.0 585.0 L 356.0 582.0 L 357.0 582.0 L 360.0 579.0 L 361.0 579.0 L 366.0 574.0 L 367.0 574.0 L 373.0 568.0 L 374.0 568.0 L 388.0 554.0 L 388.0 553.0 L 395.0 546.0 L 395.0 545.0 L 399.0 541.0 L 399.0 540.0 L 405.0 533.0 L 405.0 532.0 L 413.0 521.0 L 414.0 518.0 L 416.0 516.0 L 418.0 511.0 L 420.0 509.0 L 426.0 497.0 L 426.0 495.0 L 429.0 490.0 L 429.0 488.0 L 431.0 485.0 L 431.0 483.0 L 433.0 480.0 L 433.0 478.0 L 435.0 474.0 L 353.0 474.0 L 351.0 478.0 L 343.0 489.0 L 343.0 490.0 L 336.0 498.0 L 336.0 499.0 L 320.0 515.0 L 319.0 515.0 L 310.0 523.0 L 309.0 523.0 L 301.0 529.0 L 298.0 530.0 L 296.0 532.0 L 284.0 538.0 L 282.0 538.0 L 279.0 540.0 L 277.0 540.0 L 274.0 542.0 L 272.0 542.0 L 271.0 543.0 L 269.0 543.0 L 265.0 545.0 L 258.0 546.0 L 257.0 547.0 L 253.0 547.0 L 252.0 548.0 L 248.0 548.0 L 247.0 549.0 L 240.0 549.0 L 239.0 550.0 L 209.0 550.0 L 208.0 549.0 L 202.0 549.0 L 201.0 548.0 L 196.0 548.0 L 195.0 547.0 L 192.0 547.0 L 191.0 546.0 L 184.0 545.0 L 183.0 544.0 L 181.0 544.0 L 180.0 543.0 L 178.0 543.0 L 177.0 542.0 L 172.0 541.0 L 169.0 539.0 L 167.0 539.0 L 151.0 531.0 L 149.0 529.0 L 146.0 528.0 L 140.0 523.0 L 136.0 521.0 L 132.0 517.0 L 131.0 517.0 L 111.0 497.0 L 111.0 496.0 L 107.0 492.0 L 107.0 491.0 L 99.0 480.0 L 98.0 477.0 L 96.0 475.0 L 89.0 461.0 L 89.0 459.0 L 87.0 456.0 L 87.0 454.0 L 86.0 453.0 L 86.0 451.0 L 85.0 450.0 L 85.0 448.0 L 83.0 444.0 L 83.0 441.0 L 82.0 440.0 L 82.0 437.0 L 81.0 436.0 L 81.0 432.0 L 80.0 431.0 L 80.0 426.0 L 79.0 425.0 L 79.0 418.0 L 78.0 417.0 L 78.0 280.0 L 77.0 279.0 L 77.0 258.0 L 78.0 257.0 L 233.0 257.0 L 234.0 258.0 L 243.0 258.0 L 244.0 259.0 L 249.0 259.0 L 250.0 260.0 L 255.0 260.0 L 256.0 261.0 L 263.0 262.0 L 264.0 263.0 L 266.0 263.0 L 267.0 264.0 L 269.0 264.0 L 270.0 265.0 L 272.0 265.0 L 273.0 266.0 L 278.0 267.0 L 283.0 270.0 L 285.0 270.0 L 293.0 274.0 L 295.0 276.0 L 300.0 278.0 L 302.0 280.0 L 303.0 280.0 L 305.0 282.0 L 309.0 284.0 L 316.0 290.0 L 317.0 290.0 L 325.0 298.0 L 326.0 298.0 L 330.0 302.0 L 330.0 303.0 L 338.0 311.0 L 338.0 312.0 L 341.0 315.0 L 341.0 316.0 L 344.0 319.0 L 344.0 320.0 L 350.0 328.0 L 351.0 331.0 L 353.0 333.0 L 354.0 336.0 L 356.0 338.0 L 358.0 343.0 L 437.0 343.0 L 436.0 341.0 L 436.0 337.0 L 435.0 336.0 L 435.0 334.0 L 434.0 333.0 L 434.0 331.0 L 433.0 330.0 L 433.0 328.0 L 432.0 327.0 L 431.0 322.0 L 428.0 317.0 L 428.0 315.0 L 417.0 293.0 L 415.0 291.0 L 414.0 288.0 L 412.0 286.0 L 412.0 285.0 L 410.0 283.0 L 410.0 282.0 L 408.0 280.0 L 408.0 279.0 L 406.0 277.0 L 404.0 273.0 L 397.0 265.0 L 397.0 264.0 L 392.0 259.0 L 392.0 258.0 L 370.0 236.0 L 369.0 236.0 L 364.0 231.0 L 363.0 231.0 L 355.0 224.0 L 354.0 224.0 L 352.0 222.0 L 351.0 222.0 L 340.0 214.0 L 337.0 213.0 L 335.0 211.0 L 313.0 200.0 L 311.0 200.0 L 306.0 197.0 L 304.0 197.0 L 303.0 196.0 L 298.0 195.0 L 295.0 193.0 L 292.0 193.0 L 291.0 192.0 L 289.0 192.0 L 285.0 190.0 L 282.0 190.0 L 281.0 189.0 L 278.0 189.0 L 277.0 188.0 L 274.0 188.0 L 273.0 187.0 L 269.0 187.0 L 268.0 186.0 L 264.0 186.0 L 263.0 185.0 L 258.0 185.0 L 257.0 184.0 L 250.0 184.0 L 249.0 183.0 L 239.0 183.0 L 238.0 182.0 Z"/>
+      </svg>
+      <span class="logo-box-cap">Dark Background</span>
+    </div>
+    <div class="logo-box mid-bg" style="justify-content:space-between; flex-direction:row; flex-wrap:wrap; gap:1.5rem; align-items:center; padding:2rem;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="49" viewBox="0 0 610 628" role="img" aria-label="Dermadry"><path fill="#295F8C" fill-rule="evenodd" d="M 176.0 4.0 L 176.0 155.0 L 253.0 155.0 L 253.0 80.0 L 254.0 79.0 L 401.0 79.0 L 402.0 80.0 L 409.0 80.0 L 410.0 81.0 L 415.0 81.0 L 416.0 82.0 L 419.0 82.0 L 420.0 83.0 L 427.0 84.0 L 428.0 85.0 L 430.0 85.0 L 431.0 86.0 L 433.0 86.0 L 434.0 87.0 L 439.0 88.0 L 442.0 90.0 L 444.0 90.0 L 460.0 98.0 L 465.0 101.0 L 492.0 123.0 L 507.0 141.0 L 511.0 147.0 L 522.0 168.0 L 528.0 185.0 L 533.0 210.0 L 533.0 240.0 L 528.0 266.0 L 521.0 285.0 L 506.0 311.0 L 483.0 336.0 L 461.0 352.0 L 435.0 364.0 L 406.0 371.0 L 378.0 372.0 L 348.0 367.0 L 318.0 355.0 L 294.0 338.0 L 267.0 309.0 L 253.0 285.0 L 174.0 285.0 L 183.0 314.0 L 193.0 334.0 L 214.0 365.0 L 240.0 392.0 L 271.0 415.0 L 298.0 429.0 L 338.0 442.0 L 372.0 447.0 L 402.0 447.0 L 436.0 442.0 L 466.0 433.0 L 494.0 420.0 L 516.0 406.0 L 535.0 390.0 L 558.0 366.0 L 574.0 345.0 L 591.0 311.0 L 602.0 277.0 L 607.0 247.0 L 608.0 204.0 L 603.0 174.0 L 597.0 153.0 L 589.0 133.0 L 566.0 94.0 L 532.0 57.0 L 505.0 37.0 L 479.0 23.0 L 456.0 14.0 L 429.0 8.0 L 408.0 5.0 L 407.0 4.0 Z"/><path fill="#53C5CF" fill-rule="evenodd" d="M 3.0 182.0 L 3.0 423.0 L 11.0 466.0 L 23.0 496.0 L 45.0 535.0 L 78.0 571.0 L 106.0 591.0 L 139.0 609.0 L 173.0 620.0 L 203.0 625.0 L 245.0 625.0 L 276.0 620.0 L 310.0 608.0 L 341.0 592.0 L 366.0 574.0 L 388.0 553.0 L 405.0 532.0 L 420.0 509.0 L 431.0 483.0 L 435.0 474.0 L 353.0 474.0 L 336.0 498.0 L 310.0 523.0 L 284.0 538.0 L 258.0 546.0 L 209.0 550.0 L 184.0 545.0 L 151.0 531.0 L 131.0 517.0 L 107.0 491.0 L 87.0 454.0 L 79.0 418.0 L 78.0 280.0 L 78.0 257.0 L 249.0 259.0 L 278.0 267.0 L 305.0 282.0 L 326.0 298.0 L 344.0 320.0 L 358.0 343.0 L 437.0 343.0 L 428.0 315.0 L 412.0 285.0 L 392.0 258.0 L 355.0 224.0 L 313.0 200.0 L 278.0 189.0 L 249.0 183.0 L 238.0 182.0 Z"/></svg>
+        <span style="font-size:10px;color:var(--text-faint);font-weight:600;">48px</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="33" viewBox="0 0 610 628" role="img" aria-label="Dermadry"><path fill="#295F8C" fill-rule="evenodd" d="M 176.0 4.0 L 176.0 155.0 L 253.0 155.0 L 253.0 80.0 L 401.0 79.0 L 460.0 98.0 L 492.0 123.0 L 522.0 168.0 L 533.0 210.0 L 533.0 240.0 L 521.0 285.0 L 483.0 336.0 L 435.0 364.0 L 378.0 372.0 L 318.0 355.0 L 267.0 309.0 L 253.0 285.0 L 174.0 285.0 L 193.0 334.0 L 240.0 392.0 L 298.0 429.0 L 372.0 447.0 L 436.0 442.0 L 494.0 420.0 L 535.0 390.0 L 574.0 345.0 L 602.0 277.0 L 608.0 204.0 L 597.0 153.0 L 566.0 94.0 L 532.0 57.0 L 479.0 23.0 L 429.0 8.0 L 407.0 4.0 Z"/><path fill="#53C5CF" fill-rule="evenodd" d="M 3.0 182.0 L 3.0 423.0 L 23.0 496.0 L 78.0 571.0 L 139.0 609.0 L 203.0 625.0 L 276.0 620.0 L 341.0 592.0 L 388.0 553.0 L 420.0 509.0 L 435.0 474.0 L 353.0 474.0 L 310.0 523.0 L 258.0 546.0 L 184.0 545.0 L 131.0 517.0 L 87.0 454.0 L 78.0 257.0 L 278.0 267.0 L 326.0 298.0 L 358.0 343.0 L 437.0 343.0 L 412.0 285.0 L 355.0 224.0 L 278.0 189.0 L 238.0 182.0 Z"/></svg>
+        <span style="font-size:10px;color:var(--text-faint);font-weight:600;">32px</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 610 628" role="img" aria-label="Dermadry"><path fill="#295F8C" fill-rule="evenodd" d="M 176.0 4.0 L 176.0 155.0 L 253.0 155.0 L 253.0 80.0 L 401.0 79.0 L 460.0 98.0 L 492.0 123.0 L 522.0 168.0 L 533.0 210.0 L 533.0 240.0 L 521.0 285.0 L 435.0 364.0 L 378.0 372.0 L 267.0 309.0 L 253.0 285.0 L 174.0 285.0 L 240.0 392.0 L 372.0 447.0 L 494.0 420.0 L 574.0 345.0 L 608.0 204.0 L 566.0 94.0 L 479.0 23.0 L 407.0 4.0 Z"/><path fill="#53C5CF" fill-rule="evenodd" d="M 3.0 182.0 L 3.0 423.0 L 78.0 571.0 L 203.0 625.0 L 341.0 592.0 L 420.0 509.0 L 435.0 474.0 L 353.0 474.0 L 258.0 546.0 L 131.0 517.0 L 78.0 257.0 L 278.0 267.0 L 358.0 343.0 L 437.0 343.0 L 355.0 224.0 L 238.0 182.0 Z"/></svg>
+        <span style="font-size:10px;color:var(--text-faint);font-weight:600;">20px</span>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:13px;color:var(--text-muted); margin-bottom:1.5rem;">Minimum size: <strong style="color:var(--text);">20px</strong>. Always maintain the aspect ratio by setting both <code>width</code> and <code>height</code> proportionally to the original 610x628 viewBox. For dark backgrounds, use the white-path variant above. Never stretch, rotate, or recolor the logo paths.</p>
+
+  <div class="code-label">Reusable SVG snippet (copy anywhere)</div>
+  <div class="code"><span class="c-comment">&lt;!-- Dermadry Logo SVG - set width/height to resize, keep viewBox fixed --&gt;</span>
+<span class="c-key">&lt;svg</span> xmlns=<span class="c-str">"http://www.w3.org/2000/svg"</span>
+     width=<span class="c-str">"40"</span> height=<span class="c-str">"41"</span>
+     viewBox=<span class="c-str">"0 0 610 628"</span>
+     role=<span class="c-str">"img"</span> aria-label=<span class="c-str">"Dermadry"</span><span class="c-key">&gt;</span>
+  <span class="c-key">&lt;path</span> fill=<span class="c-str">"#295F8C"</span> fill-rule=<span class="c-str">"evenodd"</span> d=<span class="c-str">"M 176 4 L 176 155 L 253 155 ..."</span><span class="c-key">/&gt;</span>
+  <span class="c-key">&lt;path</span> fill=<span class="c-str">"#53C5CF"</span> fill-rule=<span class="c-str">"evenodd"</span> d=<span class="c-str">"M 3 182 L 3 423 ..."</span><span class="c-key">/&gt;</span>
+<span class="c-key">&lt;/svg&gt;</span>
+
+<span class="c-comment">/* Dark background variant: replace fill values with */</span>
+<span class="c-comment">/* path 1: fill="rgba(255,255,255,0.9)"              */</span>
+<span class="c-comment">/* path 2: fill="rgba(255,255,255,0.6)"              */</span></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 04 LAYOUT -->
+<section id="layout">
+  <p class="sec-eyebrow">04 &mdash; Layout System</p>
+  <h2 class="sec-title">Structure of every output</h2>
+  <p class="sec-intro">All HTML outputs follow this zone structure. The anatomy is fixed. What changes is the data inside it.</p>
+
+  <div class="anatomy">
+    <div class="az z-hero">
+      <div class="az-info"><div class="az-name">Hero Zone</div><div class="az-desc">Logo · Report title · Period or context · Eyebrow label</div></div>
+      <span class="az-badge b-req">Required</span>
+    </div>
+    <div class="az z-kpi">
+      <div class="az-info"><div class="az-name">Headline Numbers (max 6)</div><div class="az-desc">KPI grid in 3-column layout · label, number, delta · never more than 6 cells</div></div>
+      <span class="az-badge b-req">Required</span>
+    </div>
+    <div class="az z-chart">
+      <div class="az-info"><div class="az-name">Primary Visualization</div><div class="az-desc">Main Plotly.js chart · always interactive · full-width or two-column</div></div>
+      <span class="az-badge b-req">Required</span>
+    </div>
+    <div class="az z-tabs">
+      <div class="az-info"><div class="az-name">Time-Series Tabs</div><div class="az-desc">WoW / MoM / YoY tab switcher · one chart container, not three separate charts</div></div>
+      <span class="az-badge b-cond">If time data</span>
+    </div>
+    <div class="az z-map">
+      <div class="az-info"><div class="az-name">Interactive Map</div><div class="az-desc">Plotly choropleth or scatter-geo · ask user first if geo data is detected</div></div>
+      <span class="az-badge b-cond">Ask first</span>
+    </div>
+    <div class="az z-footer">
+      <div class="az-info"><div class="az-name">Footer</div><div class="az-desc">Logo · data source · last updated timestamp</div></div>
+      <span class="az-badge b-req">Required</span>
+    </div>
+  </div>
+
+  <div class="rule-list">
+    <div class="rule">
+      <div class="rule-icon navy">🚫</div>
+      <div>
+        <div class="rule-title">No card-based layouts</div>
+        <div class="rule-body">Do not use floating cards with box shadows as primary layout containers. Structure comes from spacing and zone backgrounds. The only elevation signal permitted is <code>border: 1px solid #dde1e7</code>. No box-shadow anywhere.</div>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-icon navy">🚫</div>
+      <div>
+        <div class="rule-title">No single-sided colored borders</div>
+        <div class="rule-body">Do not use <code>border-left</code>, <code>border-top</code>, <code>border-right</code>, or <code>border-bottom</code> in a brand color as a decorative accent. If a border is used, it is a full 1px border in the standard border color, or it does not exist.</div>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-icon navy">⬜</div>
+      <div>
+        <div class="rule-title">White background, always</div>
+        <div class="rule-body">All HTML outputs use <code>#FFFFFF</code> as the page background. Only the Hero and Footer zones use Navy. No gray page backgrounds, no tinted surfaces, no off-white fills as full-page backgrounds.</div>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-icon teal">🔢</div>
+      <div>
+        <div class="rule-title">Max 6 headline numbers</div>
+        <div class="rule-body">The KPI grid never exceeds 6 cells. Always use a 3-column layout. Each cell: label (uppercase 10-11px, muted) + number (800 weight, 32-48px) + optional delta (12px, with directional arrow and period label).</div>
+        <div class="rule-code">grid-template-columns: repeat(3, 1fr);   /* hard max: 6 cells */</div>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-icon teal">🗺</div>
+      <div>
+        <div class="rule-title">Interactive maps require a prompt</div>
+        <div class="rule-body">When the input dataset contains country codes or region names, always ask: "Your data includes geographic fields. Would you like an interactive map visualization?" If yes, render with Plotly.js choropleth using the brand color scale.</div>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-icon teal">🧩</div>
+      <div>
+        <div class="rule-title">Decomponentize repeating formats</div>
+        <div class="rule-body">Month-by-month, year-by-year, or any repeated-period layout must use a single render function called in a loop. Never copy-paste chart or HTML blocks for each period.</div>
+        <div class="rule-code">// Correct pattern
+function renderPeriod(containerId, data, label) { ... }
+periods.forEach((p, i) => renderPeriod(`chart-${i}`, p.data, p.label));</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="subsec-label">KPI Grid Demo</p>
+  <div class="kpi-demo">
+    <div class="kpi-demo-head">
+      <span class="kpi-demo-head-text">Q1 2026 Performance Overview</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="27" viewBox="0 0 610 628" role="img" aria-label="Dermadry"><path fill="rgba(255,255,255,0.8)" fill-rule="evenodd" d="M 176.0 4.0 L 176.0 155.0 L 253.0 155.0 L 253.0 80.0 L 401.0 79.0 L 460.0 98.0 L 492.0 123.0 L 522.0 168.0 L 533.0 210.0 L 533.0 240.0 L 521.0 285.0 L 435.0 364.0 L 378.0 372.0 L 267.0 309.0 L 253.0 285.0 L 174.0 285.0 L 240.0 392.0 L 372.0 447.0 L 494.0 420.0 L 574.0 345.0 L 608.0 204.0 L 566.0 94.0 L 479.0 23.0 L 407.0 4.0 Z"/><path fill="rgba(255,255,255,0.5)" fill-rule="evenodd" d="M 3.0 182.0 L 3.0 423.0 L 78.0 571.0 L 203.0 625.0 L 341.0 592.0 L 420.0 509.0 L 435.0 474.0 L 353.0 474.0 L 258.0 546.0 L 131.0 517.0 L 78.0 257.0 L 278.0 267.0 L 358.0 343.0 L 437.0 343.0 L 355.0 224.0 L 238.0 182.0 Z"/></svg>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-cell">
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-value" style="color:var(--navy);">$4.2M</div>
+        <div class="kpi-delta pos">+12.4% MoM</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">New Customers</div>
+        <div class="kpi-value" style="color:var(--navy);">3,841</div>
+        <div class="kpi-delta pos">+8.1% MoM</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Avg Order Value</div>
+        <div class="kpi-value" style="color:var(--teal-dark);">$1,093</div>
+        <div class="kpi-delta neg">-2.3% MoM</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Churn Rate</div>
+        <div class="kpi-value" style="color:var(--navy);">2.1%</div>
+        <div class="kpi-delta pos">-0.4pp MoM</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">NPS Score</div>
+        <div class="kpi-value" style="color:var(--navy);">71</div>
+        <div class="kpi-delta pos">+3 pts QoQ</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Active Users</div>
+        <div class="kpi-value" style="color:var(--navy);">48.2K</div>
+        <div class="kpi-delta pos">+19.7% YoY</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 05 CHARTS -->
+<section id="charts">
+  <p class="sec-eyebrow">05 &mdash; Charts &amp; Visualization</p>
+  <h2 class="sec-title">Plotly.js, brand-configured.</h2>
+  <p class="sec-intro">All interactive charts use Plotly.js. The layout template below is the required starting point for every chart in every output. Do not start from scratch.</p>
+
+  <div class="chart-box" style="margin-bottom:2rem;">
+    <div class="chart-box-label">WoW / MoM / YoY Tab Pattern</div>
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="switchTab(this,'wow')">Week over Week</button>
+      <button class="tab-btn" onclick="switchTab(this,'mom')">Month over Month</button>
+      <button class="tab-btn" onclick="switchTab(this,'yoy')">Year over Year</button>
+    </div>
+    <div class="chart-placeholder">
+      <div class="chart-mock">
+        <div class="chart-mock-title">Plotly chart renders here</div>
+        <div class="chart-mock-sub" id="tab-label">Currently showing: Week over Week</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-label">Brand Plotly layout template</div>
+  <div class="code"><span class="c-comment">// Copy this to every chart in every output</span>
+const <span class="c-key">brandLayout</span> = {
+  <span class="c-key">font:</span>         { <span class="c-key">family:</span> <span class="c-str">'Montserrat, sans-serif'</span>, <span class="c-key">color:</span> <span class="c-str">'#1a2533'</span> },
+  <span class="c-key">paper_bgcolor:</span> <span class="c-str">'#FFFFFF'</span>,
+  <span class="c-key">plot_bgcolor:</span>  <span class="c-str">'#FFFFFF'</span>,
+  <span class="c-key">colorway:</span>      [<span class="c-str">'#275D89'</span>, <span class="c-str">'#50C4CF'</span>, <span class="c-str">'#3a7ab5'</span>, <span class="c-str">'#a0dfe4'</span>],
+  <span class="c-key">margin:</span>        { <span class="c-key">t:</span> <span class="c-val">40</span>, <span class="c-key">r:</span> <span class="c-val">20</span>, <span class="c-key">b:</span> <span class="c-val">50</span>, <span class="c-key">l:</span> <span class="c-val">60</span> },
+  <span class="c-key">xaxis:</span> {
+    <span class="c-key">gridcolor:</span> <span class="c-str">'#dde1e7'</span>, <span class="c-key">linecolor:</span> <span class="c-str">'#dde1e7'</span>,
+    <span class="c-key">tickfont:</span>  { <span class="c-key">size:</span> <span class="c-val">11</span>, <span class="c-key">color:</span> <span class="c-str">'#4e5868'</span> }
+  },
+  <span class="c-key">yaxis:</span> {
+    <span class="c-key">gridcolor:</span> <span class="c-str">'#dde1e7'</span>, <span class="c-key">zeroline:</span> <span class="c-val">false</span>,
+    <span class="c-key">tickfont:</span>  { <span class="c-key">size:</span> <span class="c-val">11</span>, <span class="c-key">color:</span> <span class="c-str">'#4e5868'</span> }
+  },
+  <span class="c-key">legend:</span>     { <span class="c-key">font:</span> { <span class="c-key">size:</span> <span class="c-val">12</span> }, <span class="c-key">bgcolor:</span> <span class="c-str">'rgba(0,0,0,0)'</span> },
+  <span class="c-key">hoverlabel:</span> {
+    <span class="c-key">bgcolor:</span>    <span class="c-str">'#275D89'</span>,
+    <span class="c-key">bordercolor:</span> <span class="c-str">'#275D89'</span>,
+    <span class="c-key">font:</span> { <span class="c-key">family:</span> <span class="c-str">'Montserrat'</span>, <span class="c-key">color:</span> <span class="c-str">'#ffffff'</span>, <span class="c-key">size:</span> <span class="c-val">12</span> }
+  }
+};
+
+const <span class="c-key">brandConfig</span> = {
+  <span class="c-key">responsive:</span>    <span class="c-val">true</span>,
+  <span class="c-key">displayModeBar:</span> <span class="c-val">false</span>
+};
+
+Plotly.newPlot(<span class="c-str">'chartDiv'</span>, traces, brandLayout, brandConfig);</div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+    <div style="padding:1.25rem; border:1px solid var(--border); border-radius:8px;">
+      <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:6px;">Line / Area</div>
+      <div style="font-size:13px; color:var(--text-muted);">Time trends. Used in WoW/MoM/YoY tabs. Area fill at 15% opacity of the line color.</div>
+    </div>
+    <div style="padding:1.25rem; border:1px solid var(--border); border-radius:8px;">
+      <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:6px;">Bar Chart</div>
+      <div style="font-size:13px; color:var(--text-muted);">Category comparisons. First bar is Navy. Grouped bars use the colorway order. No 3D.</div>
+    </div>
+    <div style="padding:1.25rem; border:1px solid var(--border); border-radius:8px;">
+      <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:6px;">Donut Chart</div>
+      <div style="font-size:13px; color:var(--text-muted);">Use donut only, never pie. Max 5 segments. Percentage labels inside. Start with Navy.</div>
+    </div>
+    <div style="padding:1.25rem; border:1px solid var(--border); border-radius:8px;">
+      <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:6px;">Choropleth Map</div>
+      <div style="font-size:13px; color:var(--text-muted);">Ask user first. Color scale: white to teal to navy. Hover shows full label, value, and unit.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 06 ICONS -->
+<section id="icons">
+  <p class="sec-eyebrow">06 &mdash; Icons</p>
+  <h2 class="sec-title">Offline-capable, used sparingly.</h2>
+  <p class="sec-intro">Icons are embedded inline as SVG paths directly in the HTML. No external icon font, no CDN dependency. This means every output works without an internet connection. Icons are used infrequently and only where they add meaning that text alone does not provide.</p>
+
+  <div class="icon-intro">
+    <strong>Rule:</strong> Icons are not decoration. Use them only when they aid comprehension or navigation. A report section header does not need an icon. A status indicator or a standalone button with no label does. When in doubt, use text. A maximum of 4-6 icons per output is a reasonable ceiling.
+  </div>
+
+  <p class="subsec-label">Approved inline SVG icons (copy as needed)</p>
+  <div class="icon-demo-grid">
+    <div class="icon-demo-cell">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275D89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+      <span class="icon-demo-name">trend / activity</span>
+    </div>
+    <div class="icon-demo-cell">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275D89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+        <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+      </svg>
+      <span class="icon-demo-name">dashboard</span>
+    </div>
+    <div class="icon-demo-cell">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275D89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+        <line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+      <span class="icon-demo-name">bar chart</span>
+    </div>
+    <div class="icon-demo-cell">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275D89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="23 4 23 10 17 10"/>
+        <polyline points="1 20 1 14 7 14"/>
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+      </svg>
+      <span class="icon-demo-name">refresh</span>
+    </div>
+    <div class="icon-demo-cell">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275D89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <span class="icon-demo-name">time / clock</span>
+    </div>
+    <div class="icon-demo-cell">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275D89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span class="icon-demo-name">location / map</span>
+    </div>
+    <div class="icon-demo-cell">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275D89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10 9 9 9 8 9"/>
+      </svg>
+      <span class="icon-demo-name">report / file</span>
+    </div>
+    <div class="icon-demo-cell">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275D89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span class="icon-demo-name">info</span>
+    </div>
+    <div class="icon-demo-cell">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275D89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      <span class="icon-demo-name">check / done</span>
+    </div>
+    <div class="icon-demo-cell">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275D89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <polyline points="19 12 12 19 5 12"/>
+      </svg>
+      <span class="icon-demo-name">download</span>
+    </div>
+    <div class="icon-demo-cell">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275D89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <span class="icon-demo-name">search</span>
+    </div>
+    <div class="icon-demo-cell">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275D89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+      <span class="icon-demo-name">users</span>
+    </div>
+  </div>
+
+  <div class="code-label">How to use inline SVG icons</div>
+  <div class="code"><span class="c-comment">&lt;!-- Inline SVG icon - no external dependency, works offline --&gt;</span>
+<span class="c-comment">&lt;!-- Always set aria-hidden="true" for decorative icons        --&gt;</span>
+<span class="c-comment">&lt;!-- Add aria-label on the parent button/link if icon-only     --&gt;</span>
+
+<span class="c-key">&lt;svg</span> width=<span class="c-str">"20"</span> height=<span class="c-str">"20"</span> viewBox=<span class="c-str">"0 0 24 24"</span>
+     fill=<span class="c-str">"none"</span> stroke=<span class="c-str">"currentColor"</span>
+     stroke-width=<span class="c-str">"1.75"</span> stroke-linecap=<span class="c-str">"round"</span>
+     stroke-linejoin=<span class="c-str">"round"</span> aria-hidden=<span class="c-str">"true"</span><span class="c-key">&gt;</span>
+  <span class="c-comment">&lt;!-- paste path data here --&gt;</span>
+<span class="c-key">&lt;/svg&gt;</span>
+
+<span class="c-comment">/* Icon sizing */</span>
+<span class="c-comment">/* Inline with text:   width="16" height="16"              */</span>
+<span class="c-comment">/* Standard:           width="20" height="20"              */</span>
+<span class="c-comment">/* Max decorative:     width="24" height="24"              */</span>
+<span class="c-comment">/* Use stroke="#275D89" for navy or "currentColor" to inherit */</span></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 07 VOICE -->
+<section id="voice">
+  <p class="sec-eyebrow">07 &mdash; Voice &amp; Tone</p>
+  <h2 class="sec-title">How Dermadry communicates.</h2>
+  <p class="sec-intro">Brand voice applies to every written word in every output. Chart titles, callout text, summary paragraphs, annotations, and data labels all follow these standards.</p>
+
+  <div class="voice-grid">
+    <div class="voice-block">
+      <div class="voice-block-title">Voice</div>
+      <span class="voice-tag">Lively</span>
+      <span class="voice-tag">Informative</span>
+    </div>
+    <div class="voice-block">
+      <div class="voice-block-title">Tone</div>
+      <span class="voice-tag">Knowledgeable</span>
+      <span class="voice-tag">Personal</span>
+      <span class="voice-tag">Empathetic</span>
+    </div>
+    <div class="voice-block">
+      <div class="voice-block-title">Language</div>
+      <span class="voice-tag">Simple</span>
+      <span class="voice-tag">Professional</span>
+    </div>
+  </div>
+
+  <p class="subsec-label" style="margin-top:0;">Purpose</p>
+  <div class="purpose-row">
+    <span class="purpose-tag">Educate</span>
+    <span class="purpose-tag">Inform</span>
+    <span class="purpose-tag">Empower</span>
+    <span class="purpose-tag">Sell</span>
+    <span class="purpose-tag">Engage</span>
+  </div>
+
+  <div class="dos-donts">
+    <div>
+      <div class="dd-title do">Write like this</div>
+      <div class="dd-item"><span class="check">+</span>Revenue climbed 12% this month, the highest growth since Q1 2025.</div>
+      <div class="dd-item"><span class="check">+</span>Here is what the data is showing: customer retention is improving while acquisition costs are falling.</div>
+      <div class="dd-item"><span class="check">+</span>This week's dip is seasonal, not structural. Here is how to read it.</div>
+      <div class="dd-item"><span class="check">+</span>Chart titles are insights, not just labels. "Sales grew 23% in March" not "March Sales".</div>
+      <div class="dd-item"><span class="check">+</span>Use "you", "we", and "our" to connect with the reader when appropriate.</div>
+    </div>
+    <div>
+      <div class="dd-title dont">Avoid this</div>
+      <div class="dd-item"><span class="cross">-</span>Revenue increased by 12.04783% on a month-over-month basis compared to the previous period.</div>
+      <div class="dd-item"><span class="cross">-</span>The data indicates a statistically significant improvement in the retention metrics cohort.</div>
+      <div class="dd-item"><span class="cross">-</span>Q3 showed variance. See attached table.</div>
+      <div class="dd-item"><span class="cross">-</span>Passive, jargon-heavy, or academic writing that distances the reader from the insight.</div>
+      <div class="dd-item"><span class="cross">-</span>Em dashes as punctuation in any output. Use commas, colons, or separate sentences instead.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 08 COMPONENTS -->
+<section id="components">
+  <p class="sec-eyebrow">08 &mdash; Reusable Components</p>
+  <h2 class="sec-title">Build once, use everywhere.</h2>
+  <p class="sec-intro">These components are the building blocks of every output. Copy the pattern, pass in different data. Never rebuild from scratch.</p>
+
+  <!-- KPI SYSTEM -->
+  <div class="comp" style="border-color: var(--navy);">
+    <div class="comp-head" style="background: var(--navy-faint);">
+      <span class="comp-name" style="color:var(--navy);">KPI Grid System &mdash; Data Analytics Reports</span>
+      <span class="comp-tag tag-ask">Ask first</span>
+    </div>
+    <div class="comp-body">
+      <div class="comp-rule"><strong>Rule:</strong> Before rendering any data analytics report, always ask which KPIs should be featured in the hero section. Do not assume. Then ask whether one KPI needs to stand out above the rest, or whether all KPIs carry equal importance.</div>
+      <div class="comp-rule"><strong>Prompt to use:</strong> "Before I build the report, which KPIs do you want in the hero section? List up to 6. And should one metric be the primary focal point, or should all carry equal weight?"</div>
+      <div class="comp-rule"><strong>If the team cannot define KPIs upfront:</strong> Fall back to the top 3 to 6 numeric columns by business relevance, flag them in the report header, and default to the Equal Weight layout.</div>
+    </div>
+  </div>
+
+  <!-- MODE A -->
+  <div class="comp">
+    <div class="comp-head">
+      <span class="comp-name">KPI Grid &mdash; Mode A: One Primary, Rest Supporting</span>
+      <span class="comp-tag tag-cond">When one KPI leads</span>
+    </div>
+    <div class="comp-body">
+      <div class="comp-rule"><strong>When to use:</strong> The team has identified one metric as the headline number for this report period. All other KPIs provide context around it.</div>
+      <div class="comp-rule"><strong>Primary cell:</strong> Spans full width of first row (3 columns). Number at 48px, 800 weight, Navy. Label uppercase 11px muted. Delta at 13px.</div>
+      <div class="comp-rule"><strong>Supporting cells:</strong> 3-column second row, max 3 cells. Number at 32px, 800 weight, Navy. Same label and delta pattern.</div>
+      <div class="comp-rule"><strong>Gold rule:</strong> Gold may be used on the primary cell number only, and only when the metric represents a critical milestone or alert. Never on supporting cells.</div>
+    </div>
+  </div>
+
+  <!-- MODE A EXAMPLE -->
+  <div style="margin-bottom: 2rem;">
+    <p class="subsec-label">Mode A example &mdash; Monthly Revenue Report</p>
+    <div style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden;">
+      <div style="background: var(--navy); padding: 1rem 1.75rem; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5);">May 2026 &mdash; Revenue Summary</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 610 628" role="img" aria-label="Dermadry"><path fill="rgba(255,255,255,0.75)" fill-rule="evenodd" d="M 176.0 4.0 L 176.0 155.0 L 253.0 155.0 L 253.0 80.0 L 401.0 79.0 L 460.0 98.0 L 492.0 123.0 L 522.0 168.0 L 533.0 210.0 L 533.0 240.0 L 521.0 285.0 L 435.0 364.0 L 378.0 372.0 L 267.0 309.0 L 253.0 285.0 L 174.0 285.0 L 240.0 392.0 L 372.0 447.0 L 494.0 420.0 L 574.0 345.0 L 608.0 204.0 L 566.0 94.0 L 479.0 23.0 L 407.0 4.0 Z"/><path fill="rgba(255,255,255,0.45)" fill-rule="evenodd" d="M 3.0 182.0 L 3.0 423.0 L 78.0 571.0 L 203.0 625.0 L 341.0 592.0 L 420.0 509.0 L 435.0 474.0 L 353.0 474.0 L 258.0 546.0 L 131.0 517.0 L 78.0 257.0 L 278.0 267.0 L 358.0 343.0 L 437.0 343.0 L 355.0 224.0 L 238.0 182.0 Z"/></svg>
+      </div>
+      <!-- Primary KPI - full width -->
+      <div style="padding: 2rem 1.75rem; border-bottom: 1px solid var(--border); background: var(--white);">
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.5rem;">Total Revenue</div>
+        <div style="font-size:48px; font-weight:800; color:var(--navy); line-height:1; margin-bottom:5px;">$4,218,390</div>
+        <div style="font-size:13px; font-weight:600; color:#1a7a4a;">+12.4% vs April 2026</div>
+      </div>
+      <!-- Supporting KPIs - 3 col -->
+      <div style="display:grid; grid-template-columns:repeat(3,1fr);">
+        <div style="padding:1.5rem 1.75rem; border-right:1px solid var(--border);">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">New Orders</div>
+          <div style="font-size:32px; font-weight:800; color:var(--navy); line-height:1; margin-bottom:4px;">8,841</div>
+          <div style="font-size:12px; font-weight:600; color:#1a7a4a;">+8.1% MoM</div>
+        </div>
+        <div style="padding:1.5rem 1.75rem; border-right:1px solid var(--border);">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Avg Order Value</div>
+          <div style="font-size:32px; font-weight:800; color:var(--navy); line-height:1; margin-bottom:4px;">$477</div>
+          <div style="font-size:12px; font-weight:600; color:#b83232;">-2.3% MoM</div>
+        </div>
+        <div style="padding:1.5rem 1.75rem;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Returning Customers</div>
+          <div style="font-size:32px; font-weight:800; color:var(--navy); line-height:1; margin-bottom:4px;">61.4%</div>
+          <div style="font-size:12px; font-weight:600; color:#1a7a4a;">+3.2pp MoM</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--text-muted); margin-top:0.75rem;">Total Revenue is the primary KPI. New Orders, AOV, and Returning Customers provide context below it.</p>
+  </div>
+
+  <!-- MODE B -->
+  <div class="comp">
+    <div class="comp-head">
+      <span class="comp-name">KPI Grid &mdash; Mode B: All Equal Weight</span>
+      <span class="comp-tag tag-cond">When all KPIs are equal</span>
+    </div>
+    <div class="comp-body">
+      <div class="comp-rule"><strong>When to use:</strong> No single metric is more important than the others for this report. A dashboard overview, a multi-channel summary, or an executive snapshot where all figures carry the same strategic weight.</div>
+      <div class="comp-rule"><strong>All cells identical in treatment:</strong> Every cell uses the same size (36px number, 800 weight, Navy), the same label style, and the same delta style. No cell is visually larger or bolder than another.</div>
+      <div class="comp-rule"><strong>Grid:</strong> Up to 6 cells in a uniform 3-column grid across 1 or 2 rows. No cell spans more than one column.</div>
+      <div class="comp-rule"><strong>Gold rule:</strong> Do not use gold in equal-weight mode. Using it on any one cell would break the visual parity the layout is designed to communicate.</div>
+    </div>
+  </div>
+
+  <!-- MODE B EXAMPLE -->
+  <div style="margin-bottom: 2.5rem;">
+    <p class="subsec-label">Mode B example &mdash; Operations Dashboard Overview</p>
+    <div style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden;">
+      <div style="background: var(--navy); padding: 1rem 1.75rem; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5);">Q2 2026 &mdash; Operations Overview</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 610 628" role="img" aria-label="Dermadry"><path fill="rgba(255,255,255,0.75)" fill-rule="evenodd" d="M 176.0 4.0 L 176.0 155.0 L 253.0 155.0 L 253.0 80.0 L 401.0 79.0 L 460.0 98.0 L 492.0 123.0 L 522.0 168.0 L 533.0 210.0 L 533.0 240.0 L 521.0 285.0 L 435.0 364.0 L 378.0 372.0 L 267.0 309.0 L 253.0 285.0 L 174.0 285.0 L 240.0 392.0 L 372.0 447.0 L 494.0 420.0 L 574.0 345.0 L 608.0 204.0 L 566.0 94.0 L 479.0 23.0 L 407.0 4.0 Z"/><path fill="rgba(255,255,255,0.45)" fill-rule="evenodd" d="M 3.0 182.0 L 3.0 423.0 L 78.0 571.0 L 203.0 625.0 L 341.0 592.0 L 420.0 509.0 L 435.0 474.0 L 353.0 474.0 L 258.0 546.0 L 131.0 517.0 L 78.0 257.0 L 278.0 267.0 L 358.0 343.0 L 437.0 343.0 L 355.0 224.0 L 238.0 182.0 Z"/></svg>
+      </div>
+      <!-- Equal 6-cell grid -->
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); background:var(--white);">
+        <div style="padding:1.5rem 1.75rem; border-right:1px solid var(--border); border-bottom:1px solid var(--border);">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Total Revenue</div>
+          <div style="font-size:36px; font-weight:800; color:var(--navy); line-height:1; margin-bottom:4px;">$4.2M</div>
+          <div style="font-size:12px; font-weight:600; color:#1a7a4a;">+12.4% MoM</div>
+        </div>
+        <div style="padding:1.5rem 1.75rem; border-right:1px solid var(--border); border-bottom:1px solid var(--border);">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">New Orders</div>
+          <div style="font-size:36px; font-weight:800; color:var(--navy); line-height:1; margin-bottom:4px;">8,841</div>
+          <div style="font-size:12px; font-weight:600; color:#1a7a4a;">+8.1% MoM</div>
+        </div>
+        <div style="padding:1.5rem 1.75rem; border-bottom:1px solid var(--border);">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Avg Order Value</div>
+          <div style="font-size:36px; font-weight:800; color:var(--navy); line-height:1; margin-bottom:4px;">$477</div>
+          <div style="font-size:12px; font-weight:600; color:#b83232;">-2.3% MoM</div>
+        </div>
+        <div style="padding:1.5rem 1.75rem; border-right:1px solid var(--border);">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Active Users</div>
+          <div style="font-size:36px; font-weight:800; color:var(--navy); line-height:1; margin-bottom:4px;">48.2K</div>
+          <div style="font-size:12px; font-weight:600; color:#1a7a4a;">+19.7% YoY</div>
+        </div>
+        <div style="padding:1.5rem 1.75rem; border-right:1px solid var(--border);">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Churn Rate</div>
+          <div style="font-size:36px; font-weight:800; color:var(--navy); line-height:1; margin-bottom:4px;">2.1%</div>
+          <div style="font-size:12px; font-weight:600; color:#1a7a4a;">-0.4pp MoM</div>
+        </div>
+        <div style="padding:1.5rem 1.75rem;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">NPS Score</div>
+          <div style="font-size:36px; font-weight:800; color:var(--navy); line-height:1; margin-bottom:4px;">71</div>
+          <div style="font-size:12px; font-weight:600; color:#1a7a4a;">+3 pts QoQ</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--text-muted); margin-top:0.75rem;">All 6 metrics use the same 36px number size, the same Navy color, and the same visual weight. No metric is elevated above the others.</p>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-name">WoW / MoM / YoY Tab Switcher</span><span class="comp-tag tag-cond">If time data</span></div>
+    <div class="comp-body">
+      <div class="comp-rule"><strong>Trigger:</strong> Any dataset with a time dimension (date, week, month, quarter, year)</div>
+      <div class="comp-rule"><strong>Structure:</strong> Tab row above a single chart container. JS updates the Plotly trace data on tab click. Active tab uses Navy text with a 2px Teal bottom border. Inactive tabs use muted text.</div>
+      <div class="comp-rule"><strong>Code rule:</strong> One <code>renderChart(period, data)</code> function. Not three separate Plotly.newPlot calls.</div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-name">Interactive Map</span><span class="comp-tag tag-ask">Ask first</span></div>
+    <div class="comp-body">
+      <div class="comp-rule"><strong>Trigger:</strong> Dataset contains country codes (ISO 3166) or region names. Always prompt the user before rendering.</div>
+      <div class="comp-rule"><strong>Color scale:</strong> <code>[[0,'#FFFFFF'], [0.5,'#50C4CF'], [1,'#275D89']]</code></div>
+      <div class="comp-rule"><strong>Hover:</strong> Navy background, Montserrat font, white text. Always show full label, value, and unit.</div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-name">Repeating Period Layout</span><span class="comp-tag tag-cond">Code standard</span></div>
+    <div class="comp-body">
+      <div class="comp-rule"><strong>Rule:</strong> Any month-by-month, quarter-by-quarter, or year-by-year layout must use a loop and a render function.</div>
+      <div class="comp-rule"><strong>Navigation:</strong> If 6 or more periods, add previous/next pagination or a horizontal scrollable timeline.</div>
+      <div class="comp-rule"><strong>Never:</strong> Copy-paste chart blocks, HTML table rows, or KPI cells for each period manually.</div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-name">Hero Zone</span><span class="comp-tag tag-req">Required</span></div>
+    <div class="comp-body">
+      <div class="comp-rule"><strong>Background:</strong> Navy (#275D89) always. Subtle decorative rings permitted at very low opacity.</div>
+      <div class="comp-rule"><strong>Contents:</strong> Dermadry SVG logo + eyebrow label + title (800 weight) + context subtitle</div>
+      <div class="comp-rule"><strong>Text colors:</strong> Title in white. Accented word or number in Teal. Period/context at 60-70% white opacity.</div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-name">Footer</span><span class="comp-tag tag-req">Required</span></div>
+    <div class="comp-body">
+      <div class="comp-rule"><strong>Background:</strong> Navy with a 2px Teal top border at 40% opacity</div>
+      <div class="comp-rule"><strong>Contents:</strong> Dermadry SVG logo (left) + data source (center/right) + generation timestamp (right)</div>
+      <div class="comp-rule"><strong>Text:</strong> 60% white opacity at 13px. Report version or ID is optional.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 09 CHECKLIST -->
+<section id="checklist">
+  <p class="sec-eyebrow">09 &mdash; Pre-Output Checklist</p>
+  <h2 class="sec-title">Before you ship.</h2>
+  <p class="sec-intro">Run through this before delivering any HTML output, chart, or report.</p>
+
+  <ul class="checklist">
+    <li><span class="cb"></span><span><strong>Navigation background is white</strong> when the logo is present, so both Navy and Teal logo paths remain visible</span></li>
+    <li><span class="cb"></span><span><strong>Background is #FFFFFF</strong> with no off-whites, tints, or gray page backgrounds</span></li>
+    <li><span class="cb"></span><span><strong>Font is Montserrat</strong> loaded from Google Fonts, applied to body and all child elements</span></li>
+    <li><span class="cb"></span><span><strong>Colors are from the brand palette only</strong> with gold used sparingly and only for a single standout element</span></li>
+    <li><span class="cb"></span><span><strong>No single-sided colored borders</strong> anywhere in the layout</span></li>
+    <li><span class="cb"></span><span><strong>No box-shadow</strong> on any element</span></li>
+    <li><span class="cb"></span><span><strong>KPIs were confirmed with the team</strong> before building the hero grid, and the layout mode was selected: Mode A (one primary, rest supporting) or Mode B (all equal weight)</span></li>
+    <li><span class="cb"></span><span><strong>Hero zone is present</strong> with Navy background, Dermadry SVG logo, title, and period label</span></li>
+    <li><span class="cb"></span><span><strong>Footer is present</strong> with Navy background, logo, data source, and timestamp</span></li>
+    <li><span class="cb"></span><span><strong>Hero numbers are 6 or fewer</strong> in a 3-column grid</span></li>
+    <li><span class="cb"></span><span><strong>All charts use Plotly.js</strong> with brandLayout and brandConfig applied</span></li>
+    <li><span class="cb"></span><span><strong>Time data uses WoW/MoM/YoY tabs</strong> with one chart container and a JS switcher</span></li>
+    <li><span class="cb"></span><span><strong>Geo data was prompted</strong> before rendering a map</span></li>
+    <li><span class="cb"></span><span><strong>Repeating periods are componentized</strong> using a render function loop, not copy-pasted blocks</span></li>
+    <li><span class="cb"></span><span><strong>Logo is the Dermadry inline SVG</strong> with viewBox="0 0 610 628" and correct proportions</span></li>
+    <li><span class="cb"></span><span><strong>Icons are inline SVG paths</strong> with no external CDN, used 4 to 6 times maximum per output</span></li>
+    <li><span class="cb"></span><span><strong>Chart titles are insights</strong> not just data labels</span></li>
+    <li><span class="cb"></span><span><strong>No em dashes</strong> anywhere in written content</span></li>
+    <li><span class="cb"></span><span><strong>Hover tooltips use Navy background</strong> with Montserrat font and white text</span></li>
+  </ul>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex; align-items:center; gap:12px;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="29" viewBox="0 0 610 628" role="img" aria-label="Dermadry"><path fill="rgba(255,255,255,0.75)" fill-rule="evenodd" d="M 176.0 4.0 L 176.0 155.0 L 253.0 155.0 L 253.0 80.0 L 401.0 79.0 L 460.0 98.0 L 492.0 123.0 L 522.0 168.0 L 533.0 210.0 L 533.0 240.0 L 521.0 285.0 L 435.0 364.0 L 378.0 372.0 L 267.0 309.0 L 253.0 285.0 L 174.0 285.0 L 240.0 392.0 L 372.0 447.0 L 494.0 420.0 L 574.0 345.0 L 608.0 204.0 L 566.0 94.0 L 479.0 23.0 L 407.0 4.0 Z"/><path fill="rgba(255,255,255,0.45)" fill-rule="evenodd" d="M 3.0 182.0 L 3.0 423.0 L 78.0 571.0 L 203.0 625.0 L 341.0 592.0 L 420.0 509.0 L 435.0 474.0 L 353.0 474.0 L 258.0 546.0 L 131.0 517.0 L 78.0 257.0 L 278.0 267.0 L 358.0 343.0 L 437.0 343.0 L 355.0 224.0 L 238.0 182.0 Z"/></svg>
+    <div class="footer-left"><strong>Dermadry</strong> AIBIS &nbsp;·&nbsp; v1.0 &nbsp;·&nbsp; May 2026</div>
+  </div>
+  <span class="footer-version">Internal use only</span>
+</footer>
+
+<script>
+function switchTab(el, period) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  const labels = { wow: 'Week over Week', mom: 'Month over Month', yoy: 'Year over Year' };
+  document.getElementById('tab-label').textContent = 'Currently showing: ' + labels[period];
+}
+</script>
+
+</body>
+</html>
